@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Эхо смены: Нулевая вахта | 1.0.0 | Кряжев Артем Денисович | Б25-517 | НИЯУ МИФИ -->
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Эхо смены: Нулевая вахта. Записывайте действия робота, создавайте временные копии и восстанавливайте энергетические цепи станции.">
+  <title>Эхо смены — Нулевая вахта</title>
+  <style>{{STYLE}}</style>
+  
+  
+  
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandHome" aria-label="Эхо смены — главное меню"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ЭХО СМЕНЫ<small>НУЛЕВАЯ ВАХТА</small></span></button>
+      <div class="top-tools"><span class="station-id">СТАНЦИЯ / УЗЕЛ 07</span><button class="icon-btn" id="journalButton" title="Журнал станции">Журнал <span id="logCount">00</span></button><button class="icon-btn" id="helpButton" title="Управление и правила">Как играть</button><button class="icon-btn sound-btn" id="soundButton" aria-pressed="false" title="Включить звуковое сопровождение">♪ <span>Выкл.</span></button><button class="icon-btn" id="settingsButton">Настройки</button></div>
+    </header>
+
+    <main id="menuScreen" class="menu-screen">
+      <section class="hero-copy">
+        <p class="eyebrow"><span class="status-led"></span> СЕАНС ВОССТАНОВЛЕНИЯ ПАМЯТИ</p>
+        <h1>Одна смена.<br><em>Несколько тебя.</em></h1>
+        <p class="hero-description">Станция застряла в двенадцати секундах. Записывай свои маршруты, собирай команду из временных копий и верни питание в главный контур.</p>
+        <div class="hero-actions"><button class="button primary large" id="continueButton">Начать вахту <span aria-hidden="true">↗</span></button><button class="button secondary" id="levelSelectButton">Карта станции</button></div>
+        <p class="saved-note" id="savedNote">Короткое обучение — прямо в первом отсеке.</p>
+        <div class="hero-facts"><div><strong>12<span>сек.</span></strong><small>ОДИН ЦИКЛ</small></div><div><strong>3</strong><small>ТВОИХ ЭХА</small></div><div><strong>5<span>отсеков</span></strong><small>ДЕСЯТЬ ЗАДАЧ</small></div></div>
+      </section>
+      <section class="hero-visual" aria-label="Схема роботов, соединяющих энергетический контур">
+        <div class="visual-heading"><span>КОНТУР ВОССТАНОВЛЕНИЯ</span><span class="pill">АР-7</span></div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="visual-footer"><span><i class="tiny-square"></i> ТЫ — ЧАСТЬ ЦЕПИ</span><span>01 / 03 / 07</span></div>
+      </section>
+      <div class="menu-bottom"><span>Прошлая попытка — твой следующий напарник.</span><button class="text-btn" id="creditsButton">Об игре и авторе <span>↗</span></button></div>
+    </main>
+
+    <main id="gameScreen" class="game-screen" hidden>
+      <section class="mission-panel">
+        <div class="mission-heading"><p class="eyebrow" id="sectorLabel">ОТСЕК 01</p><button class="tiny-btn" id="mapButton" aria-label="Выбрать задачу">Карта ↗</button></div>
+        <h2 id="levelTitle">Пробуждение</h2><p class="room-subtitle" id="levelSubtitle"></p>
+        <div class="mission-copy"><span class="section-label">ЗАДАЧА</span><p id="missionBrief"></p></div>
+        <div class="objective-list" id="objectiveList"></div>
+        <div class="hint-box" id="hintBox" hidden></div>
+        <button class="text-btn hint-button" id="hintButton">Показать подсказку <span>?</span></button>
+        <div class="legend"><span class="section-label">ОБОЗНАЧЕНИЯ</span><div><i class="legend-dot actor"></i>АР-7 <i class="legend-dot echo"></i>Эхо <i class="legend-dot source"></i>Источник</div><div><i class="legend-dot receiver"></i>Приёмник <i class="legend-dot plate"></i>Плита <i class="legend-dot exit"></i>Выход</div></div>
+        <div class="room-progress"><span id="roomCounter">ЗАДАЧА 01 / 10</span><span id="completedCounter">0 ВОССТАНОВЛЕНО</span><div class="progress-dots" id="progressDots"></div></div>
+      </section>
+      <section class="play-panel">
+        <div class="board-top"><div><span class="live-dot"></span><span id="playStatus">ЛИНИЯ АКТИВНА</span></div><div class="board-tools"><button class="tiny-btn" id="trailsButton" aria-pressed="true">Маршруты: вкл.</button><button class="tiny-btn" id="pauseButton">Пауза <kbd>Esc</kbd></button></div></div>
+        <div class="board-surface" id="boardSurface"><canvas id="board" tabindex="0" aria-label="Игровое поле. Движение: стрелки или WASD. Пробел: записать эхо."></canvas><div class="board-tip" id="boardTip" role="status">Двигайся стрелками или WASD</div></div>
+        <div class="console-bar"><div class="clock-block"><span class="section-label">ДО СБРОСА</span><strong id="clock">12.0<span>с</span></strong></div><div class="record-track"><div class="record-label"><span><i class="record-dot"></i> ЗАПИСЬ ТЕКУЩЕЙ СМЕНЫ</span><span id="cycleNumber">ЦИКЛ 01</span></div><div class="record-line"><span id="recordFill"></span></div><div class="track-ruler"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 c</span></div></div></div>
+        <div class="echo-tracks" id="echoTracks"></div>
+        <div class="action-bar"><button class="button primary" id="commitButton">Закрепить эхо <kbd>Space</kbd></button><button class="button secondary" id="restartButton">Новый цикл <kbd>Z</kbd></button><button class="button secondary" id="undoButton">Убрать эхо <kbd>X</kbd></button><button class="button subtle" id="resetButton" title="Очистить все эха и начать задачу заново">Сброс <kbd>R</kbd></button></div>
+        <div class="touch-controls" aria-label="Экранные стрелки"><button data-dir="up" aria-label="Вверх">↑</button><div><button data-dir="left" aria-label="Влево">←</button><button data-dir="down" aria-label="Вниз">↓</button><button data-dir="right" aria-label="Вправо">→</button></div><span>Держи направление для движения</span></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span id="footerMessage">АРХИВ ВАХТЫ / НИ ОДИН МАРШРУТ НЕ ПРОПАДАЕТ ЗРЯ</span><span>ЭХО СМЕНЫ <b>1.0</b></span></footer>
+  </div>
+  <div class="modal-backdrop" id="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"><div class="modal-top"><span class="eyebrow" id="modalTag">СЛУЖЕБНЫЙ КАНАЛ</span><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Для игры необходимо включить JavaScript в браузере.</noscript>
+<script>{{ENGINE}}</script>
+<script>{{LEVELS}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

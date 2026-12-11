@@ -1,0 +1,197 @@
+{
+  "method": "Node.js, actual engine from WebSim v8; fixed echo paths, breadth-first search of final cycle; replay of found routes",
+  "results": [
+    {
+      "name": "10 задач, 5 отсеков, 10 записей",
+      "passed": true
+    },
+    {
+      "name": "12 секунд = 60 шагов по 0,2 секунды, 3 эха",
+      "passed": true
+    },
+    {
+      "name": "Ранняя запись дополнена до конца цикла",
+      "passed": true
+    },
+    {
+      "name": "Четвертая ручная запись отклоняется",
+      "passed": true
+    },
+    {
+      "name": "Автоматическое завершение записывает эхо",
+      "passed": true
+    },
+    {
+      "name": "Сброс цикла не добавляет эхо, X удаляет последнее",
+      "passed": true
+    },
+    {
+      "name": "Плита и шлюз активируются копией",
+      "passed": true
+    },
+    {
+      "name": "Энергия передается через эхо",
+      "passed": true
+    },
+    {
+      "name": "Источник с импульсом меняет состояние",
+      "passed": true
+    },
+    {
+      "name": "Полный сброс очищает эхо и заряд",
+      "passed": true
+    },
+    {
+      "name": "Победа: Пост дежурного",
+      "passed": true
+    },
+    {
+      "name": "Победа: Живой провод",
+      "passed": true
+    },
+    {
+      "name": "Победа: Два ключа",
+      "passed": true
+    },
+    {
+      "name": "Победа: Поворот магистрали",
+      "passed": true
+    },
+    {
+      "name": "Победа: Окно питания",
+      "passed": true
+    },
+    {
+      "name": "Победа: Противофаза",
+      "passed": true
+    },
+    {
+      "name": "Победа: Холодный настил",
+      "passed": true
+    },
+    {
+      "name": "Победа: Живая перемычка",
+      "passed": true
+    },
+    {
+      "name": "Победа: Распределитель",
+      "passed": true
+    },
+    {
+      "name": "Победа: Нулевая вахта",
+      "passed": true
+    }
+  ],
+  "routes": [
+    {
+      "id": "s1-a",
+      "title": "Пост дежурного",
+      "recordings": [
+        "UUUR"
+      ],
+      "final": "UURRRRRRRR",
+      "cycles": 2,
+      "ticks": 14
+    },
+    {
+      "id": "s1-b",
+      "title": "Живой провод",
+      "recordings": [
+        "UURRR"
+      ],
+      "final": "UURRRRRRRRRR",
+      "cycles": 2,
+      "ticks": 17
+    },
+    {
+      "id": "s2-a",
+      "title": "Два ключа",
+      "recordings": [
+        "ULLLL",
+        "URRRR"
+      ],
+      "final": "UUUUUUUU",
+      "cycles": 3,
+      "ticks": 18
+    },
+    {
+      "id": "s2-b",
+      "title": "Поворот магистрали",
+      "recordings": [
+        "URRR",
+        "URRRUUU"
+      ],
+      "final": "UUURRURRRRRRRUUR",
+      "cycles": 3,
+      "ticks": 27
+    },
+    {
+      "id": "s3-a",
+      "title": "Окно питания",
+      "recordings": [],
+      "final": "UUUUUUUUUUUUUUUDDRRRWWWWRRRRRUUU",
+      "cycles": 1,
+      "ticks": 32
+    },
+    {
+      "id": "s3-b",
+      "title": "Противофаза",
+      "recordings": [
+        "LLDDDD"
+      ],
+      "final": "UURWWWWDDDDWWWWURRRRURRRRR",
+      "cycles": 2,
+      "ticks": 32
+    },
+    {
+      "id": "s4-a",
+      "title": "Холодный настил",
+      "recordings": [
+        "UUUUUU",
+        "UUUUUURRR",
+        "UUUUUURRRRRR"
+      ],
+      "final": "UUUUDRRRRRRRRRR",
+      "cycles": 4,
+      "ticks": 42
+    },
+    {
+      "id": "s4-b",
+      "title": "Живая перемычка",
+      "recordings": [
+        "UUUUUURRR",
+        "UUUUUURRRRRR",
+        "UUUUUURRRRRRRRR"
+      ],
+      "final": "UDRRRRURUUURRRR",
+      "cycles": 4,
+      "ticks": 51
+    },
+    {
+      "id": "s5-a",
+      "title": "Распределитель",
+      "recordings": [
+        "UUUUUUU",
+        "UUUUUUULLL",
+        "UUUUUUURRR"
+      ],
+      "final": "UUUUUUDDDD",
+      "cycles": 4,
+      "ticks": 37
+    },
+    {
+      "id": "s5-b",
+      "title": "Нулевая вахта",
+      "recordings": [
+        "RRR",
+        "RRRUUU",
+        "RRRUUURRR"
+      ],
+      "final": "UUUUUUUUUUDRRRRRRRRRWWWWW",
+      "cycles": 4,
+      "ticks": 43
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}

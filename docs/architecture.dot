@@ -1,0 +1,12 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=0.15,nodesep=.38,ranksep=.42];
+ node [shape=box,style="rounded",fontname="Liberation Serif",fontsize=13,color="#444444",margin=".14,.11"];
+ edge [fontname="Liberation Serif",fontsize=11,color="#444444"];
+ input [label="Клавиатура и экранные кнопки"];
+ ui [label="Интерфейс и цикл отрисовки\napp.js"];
+ engine [label="Детерминированный движок\nengine.js"];
+ levels [label="Карты и сюжет\nlevels.js"];
+ storage [label="localStorage\nпрогресс и настройки"];
+ output [label="Canvas и Web Audio\nполе, сигналы, звук"];
+ input -> ui; ui -> engine [label="команды"]; engine -> ui [label="состояние"]; levels -> engine; levels -> ui; ui -> storage [dir=both]; ui -> output;
+}

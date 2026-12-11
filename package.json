@@ -1,0 +1,9 @@
+{
+  "name": "echo-shift-zero-watch",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/verify.cjs",
+    "build": "python3 scripts/build_standalone.py"
+  }
+}

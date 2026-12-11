@@ -1,0 +1,1966 @@
+<!doctype html>
+<!-- Эхо смены: Нулевая вахта | 1.0.0 | Кряжев Артем Денисович | Б25-517 | НИЯУ МИФИ -->
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Эхо смены: Нулевая вахта. Записывайте действия робота, создавайте временные копии и восстанавливайте энергетические цепи станции.">
+  <title>Эхо смены — Нулевая вахта</title>
+  <style>
+:root{color-scheme:dark;--bg:#101a27;--panel:#172435;--panel2:#1d2d40;--line:#35475a;--ink:#eef3f6;--muted:#a9bac8;--orange:#ff875d;--teal:#70e1cc;--gold:#e7ce75;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);background:radial-gradient(ellipse at 75% 15%,#1d3345 0,transparent 58%),var(--bg);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{-webkit-tap-highlight-color:transparent}a{color:var(--teal)}[hidden]{display:none!important}.app-shell{max-width:1540px;padding:0 40px;margin:auto}.topbar{height:104px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}.brand{border:0;background:none;display:flex;align-items:center;gap:14px;padding:0;text-align:left;font-size:17px;font-weight:800;letter-spacing:1.9px;white-space:nowrap}.brand small{display:block;color:var(--muted);font:10px/1.4 var(--mono);letter-spacing:3.1px;margin-top:3px}.brand-mark{display:grid;grid-template-columns:repeat(2,10px);gap:4px;transform:rotate(-8deg);padding:11px;border:1px solid var(--line);border-radius:8px}.brand-mark i{width:10px;height:10px;background:var(--orange)}.brand-mark i:nth-child(2){background:var(--teal)}.brand-mark i:nth-child(3){opacity:.25}.brand-mark i:nth-child(4){background:var(--ink)}.top-tools{display:flex;align-items:center;gap:14px}.station-id{font:10px var(--mono);letter-spacing:1.5px;color:var(--muted);margin-right:20px}.icon-btn,.tiny-btn,.text-btn{background:transparent;border:0}.icon-btn{font-size:13px;border:1px solid var(--line);border-radius:7px;padding:9px 13px}.icon-btn:hover,.tiny-btn:hover{background:#ffffff0b;border-color:#637b8f}.icon-btn span#logCount{margin-left:7px;color:var(--teal);font-family:var(--mono)}.sound-btn{min-width:91px}.sound-btn[aria-pressed=true]{border-color:#70e1cc80;color:var(--teal)}.menu-screen{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;padding-top:72px}.eyebrow{font:10px/1.5 var(--mono);letter-spacing:1.7px;color:var(--muted);display:flex;align-items:center;gap:9px;margin:0 0 25px}.status-led,.live-dot{height:6px;width:6px;display:inline-block;background:var(--teal);border-radius:50%;box-shadow:0 0 11px #70e1cc70}.hero-copy h1{font-size:clamp(43px,4.7vw,72px);line-height:1.05;letter-spacing:-3px;margin:0 0 30px;font-weight:800}.hero-copy h1 em{font-style:normal;color:var(--orange)}.hero-description{max-width:470px;color:var(--muted);font-size:17px;line-height:1.8;margin:0 0 34px}.hero-actions{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}.button{border:1px solid transparent;border-radius:7px;min-height:45px;padding:11px 18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:18px;transition:background .16s,transform .16s}.button:active{transform:translateY(1px)}.button.primary{color:#152331;background:var(--orange)}.button.primary:hover{background:#ff9e7d}.button.secondary{border-color:var(--line);background:#1b2b3c;color:var(--ink)}.button.secondary:hover{background:#283c50}.button.subtle{background:none;color:var(--muted);border-color:#35475a70}.button.large{font-size:16px;min-height:56px;padding:14px 24px;min-width:205px}.button.large span{font-size:24px;line-height:1}.saved-note{color:#8095a9;font-size:12px;margin:14px 0 0}.hero-facts{display:flex;gap:0;margin-top:48px;max-width:460px}.hero-facts>div{flex:1;padding:0 22px;border-right:1px solid var(--line)}.hero-facts>div:first-child{padding-left:0}.hero-facts>div:last-child{border:0}.hero-facts strong{font:35px/1.4 var(--mono);font-weight:500;letter-spacing:-1px}.hero-facts strong span{font:12px var(--mono);color:var(--muted);margin-left:6px;letter-spacing:0}.hero-facts small{display:block;font:9px/2 var(--mono);letter-spacing:1.2px;color:var(--muted)}.hero-visual{margin:2px 0 0;border:1px solid #536a7c;border-radius:12px;align-self:start;overflow:hidden;background:linear-gradient(130deg,#20384b,#152637);box-shadow:0 20px 70px #00000024}.visual-heading,.visual-footer{display:flex;align-items:center;justify-content:space-between;font:9px var(--mono);letter-spacing:1.2px;padding:17px 20px;color:var(--muted)}.visual-heading{border-bottom:1px solid #52677a60}.pill{border:1px solid #5b7788;border-radius:100px;padding:5px 9px;color:var(--teal)}#heroCanvas{display:block;width:100%;aspect-ratio:1.16}.visual-footer{border-top:1px solid #52677a60;color:var(--teal)}.tiny-square{display:inline-block;width:6px;height:6px;background:var(--orange);margin-right:7px}.menu-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-top:43px;padding:22px 0 35px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.text-btn{padding:0;font-size:12px;display:inline-flex;align-items:center;justify-content:space-between;gap:22px;color:var(--muted)}.text-btn:hover{color:var(--ink)}.text-btn span{color:var(--orange)}.app-footer{min-height:58px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#71869b;font:9px var(--mono);letter-spacing:.8px}.app-footer b{color:#9aafbd;font-weight:normal}.game-screen{display:grid;grid-template-columns:245px minmax(0,1fr);gap:32px;padding-top:30px}.mission-panel{display:flex;flex-direction:column;min-width:0}.mission-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.mission-heading .eyebrow{margin:0;color:var(--orange)}.tiny-btn{font-size:10px;border:1px solid var(--line);border-radius:5px;padding:6px 9px;white-space:nowrap}.mission-panel h2{font-size:31px;line-height:1.1;letter-spacing:-1px;margin:8px 0 10px}.room-subtitle{color:var(--muted);font-size:12px;margin:0 0 27px}.section-label{font:9px/1.5 var(--mono);color:var(--muted);letter-spacing:1.2px}.mission-copy{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.mission-copy p{font-size:13px;line-height:1.8;color:#cfdae3;margin:10px 0 0}.objective-list{margin-top:20px}.objective{font-size:12px;display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--muted)}.objective .condition-icon{border:1px solid #5b7085;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;font:10px var(--mono);color:#8296ab;flex-shrink:0}.objective.active{color:var(--teal)}.objective.active .condition-icon{background:var(--teal);border-color:var(--teal);color:#122632}.objective small{font-size:10px;color:var(--gold);margin-left:auto}.hint-button{padding:16px 0;border-bottom:1px solid var(--line);margin-top:8px}.hint-box{border-left:2px solid var(--gold);padding:10px 13px;color:#e5d7a1;background:#e7ce7507;font-size:12px;margin-top:15px;line-height:1.8}.legend{margin-top:22px;font-size:9px;color:var(--muted)}.legend>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px}.legend-dot{width:8px;height:8px;display:inline-block;flex-shrink:0}.legend-dot:not(:first-child){margin-left:7px}.legend-dot.actor{background:var(--ink);border-radius:2px}.legend-dot.echo{border:1px solid var(--teal);border-radius:2px}.legend-dot.source{background:var(--orange);border-radius:50%}.legend-dot.receiver{border:2px solid var(--teal)}.legend-dot.plate{background:var(--gold)}.legend-dot.exit{border:1px solid var(--orange)}.room-progress{font:8px var(--mono);color:#9bb0c2;display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:28px}.progress-dots{width:100%;display:flex;gap:5px;margin:12px 0 10px}.progress-dots i{height:4px;flex:1;background:#35475a;border-radius:3px}.progress-dots i.done{background:var(--teal)}.progress-dots i.current{background:var(--orange)}.play-panel{min-width:0}.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:9px var(--mono);letter-spacing:1px;color:var(--muted)}.board-top>div{display:flex;gap:8px;align-items:center}.board-tools{letter-spacing:0}.board-surface{width:100%;height:min(53vh,535px);min-height:310px;position:relative;background:#0c1622;border:1px solid #40576b;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px #00000019}#board{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px}.board-tip{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;max-width:96%;overflow:hidden;text-overflow:ellipsis;color:#becdd8;background:#0c1622d9;border:1px solid #3c5264;border-radius:5px;padding:5px 10px;pointer-events:none}.console-bar{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 7px 7px;padding:14px 18px;margin:0 8px 12px;background:#172536}.clock-block{min-width:98px;border-right:1px solid var(--line);padding-right:20px}.clock-block .section-label{font-size:8px;display:block}.clock-block strong{font:30px/1.15 var(--mono);letter-spacing:-1px;color:var(--orange);white-space:nowrap}.clock-block strong span{font-size:11px;margin-left:4px;color:var(--muted)}.record-track{flex:1;min-width:0}.record-label{display:flex;justify-content:space-between;gap:8px;font:8px var(--mono);letter-spacing:.6px;color:var(--muted);margin-bottom:10px}.record-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--orange);margin-right:3px}.record-line{height:5px;background:#2e4052;border-radius:2px;overflow:hidden}.record-line span{display:block;background:var(--orange);height:100%;width:0}.track-ruler{display:flex;justify-content:space-between;font:8px var(--mono);margin-top:6px;color:#6b8197}.echo-tracks{display:flex;gap:9px;margin:0 8px 13px}.echo-slot{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:8px 10px;background:#152334}.echo-slot .echo-caption{font:8px var(--mono);display:flex;justify-content:space-between;color:#91a5b7;margin-bottom:6px}.echo-slot.filled{border-color:var(--echo-color)}.echo-slot.filled .echo-caption{color:var(--echo-color)}.tape{height:14px;display:flex;align-items:end;gap:1px;position:relative;overflow:hidden}.tape i{flex:1;min-width:0;height:3px;background:#33475b}.filled .tape i{background:var(--echo-color);opacity:.4}.filled .tape i.moving{height:11px;opacity:.8}.tape .playhead{position:absolute;top:0;bottom:0;width:1px;background:white;left:var(--tick,0%)}.action-bar{display:flex;gap:8px;flex-wrap:wrap}.action-bar .button{flex:1;min-width:130px;padding:10px 13px;font-size:11px;gap:9px}.action-bar .button:first-child{flex:1.4}.action-bar .button.subtle{flex:.7;min-width:95px}kbd{font:9px var(--mono);border:1px solid currentColor;border-radius:3px;padding:2px 4px;opacity:.6;white-space:nowrap}.touch-controls{display:none;align-items:center;flex-direction:column;margin:15px 0 0;gap:4px}.touch-controls>div{display:flex;gap:4px}.touch-controls button{touch-action:none;user-select:none;background:#24374a;border:1px solid #536a7c;border-radius:6px;width:57px;height:45px;font-size:20px}.touch-controls button:active{background:#47616f}.touch-controls>span{font-size:10px;color:var(--muted);margin-top:4px}.modal-backdrop{position:fixed;inset:0;background:#07111ce8;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:50;padding:22px;overflow-y:auto}.modal{width:650px;max-width:100%;max-height:calc(100dvh - 44px);overflow-y:auto;border:1px solid #516777;border-radius:11px;background:#1a293a;box-shadow:0 40px 100px #0008;padding:29px 34px 32px}.modal.wide{width:870px}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.modal-top .eyebrow{margin:0;font-size:9px}.modal-close{width:30px;height:30px;border:1px solid var(--line);background:none;border-radius:50%;font-size:20px;line-height:1}.modal h2{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin:0 0 22px}.modal p{font-size:14px;line-height:1.85;color:#c0d0dc;margin:0 0 15px}.modal p:last-child{margin-bottom:0}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);padding-top:23px}.modal-actions .button{flex:1}.dialog-number{font:65px/1 var(--mono);color:var(--orange);opacity:.8;margin:15px 0 22px}.dialog-speaker{font:10px var(--mono);color:var(--teal);margin-bottom:12px;letter-spacing:1px}.key-grid{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:13px;color:#c4d2df;margin:22px 0}.key-grid kbd{font-size:11px;justify-self:start;align-self:center;opacity:1}.help-callout{padding:15px 17px;border-left:3px solid var(--teal);background:#70e1cc08;margin:20px 0;font-size:13px;color:#d4ede8}.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chapter-card{border:1px solid var(--line);border-radius:7px;padding:15px}.chapter-card:last-child{grid-column:1/-1}.chapter-card h3{margin:0 0 12px;font-size:13px}.chapter-card h3 span{color:var(--orange);font:10px var(--mono);margin-right:7px}.room-choice{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:none;border:0;border-top:1px solid #35475a90;padding:11px 0;color:var(--muted);font-size:12px}.room-choice:not(:disabled):hover{color:var(--ink)}.room-choice .room-badge{font:10px var(--mono);color:var(--teal)}.journal-entry{border-top:1px solid var(--line);padding:17px 0}.journal-entry h3{font-size:12px;color:var(--teal);margin:0 0 8px}.journal-entry p{font-size:13px}.win-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.win-stats>div{padding:17px;border-right:1px solid var(--line)}.win-stats>div:last-child{border:0}.win-stats strong{font:30px var(--mono);display:block}.win-stats small{font:8px var(--mono);color:var(--muted);letter-spacing:.5px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;border:1px solid #68837e;background:#203d40;color:#d5f7e9;box-shadow:0 8px 30px #0005;border-radius:7px;padding:13px 20px;max-width:calc(100vw - 32px);font-size:13px;text-align:center;pointer-events:none}.credits{font-size:12px!important;color:var(--muted)!important}.credit-rule{height:1px;background:var(--line);margin:22px 0}
+@media(min-width:1450px){.hero-copy h1{font-size:76px}.game-screen{grid-template-columns:280px 1fr}.board-surface{height:55vh;max-height:575px}.mission-panel h2{font-size:35px}}
+@media(max-width:1100px){.app-shell{padding:0 25px}.station-id{display:none}.menu-screen{gap:4%;padding-top:55px}.hero-copy h1{font-size:51px;letter-spacing:-2px}.hero-description{font-size:15px}.hero-facts{margin-top:35px}.game-screen{grid-template-columns:205px 1fr;gap:22px}.mission-panel h2{font-size:28px}.board-surface{min-height:330px}.action-bar .button{min-width:115px}.action-bar kbd{display:none}.legend>div{gap:5px}.record-label{font-size:7px}.room-progress{font-size:7px}}
+@media(max-width:800px){.app-shell{padding:0 18px}.topbar{height:82px;gap:12px}.brand{font-size:13px;letter-spacing:1px;gap:9px}.brand small{font-size:7px;letter-spacing:2px}.brand-mark{padding:8px;grid-template-columns:repeat(2,8px);gap:3px}.brand-mark i{width:8px;height:8px}.top-tools{gap:6px}.icon-btn{font-size:10px;padding:8px}.sound-btn{min-width:38px}.sound-btn span{display:none}.menu-screen{padding-top:38px;grid-template-columns:1fr}.hero-copy h1{font-size:clamp(39px,8.5vw,67px)}.hero-description{max-width:580px}.hero-facts{max-width:440px;margin-top:30px}.hero-visual{margin-top:36px;max-width:600px;width:100%}#heroCanvas{aspect-ratio:1.5}.menu-bottom{margin-top:30px;gap:20px}.game-screen{display:flex;flex-direction:column;gap:16px;padding-top:22px}.mission-panel{display:grid;grid-template-columns:1fr auto;column-gap:15px}.mission-heading{grid-column:1/-1;margin-bottom:2px}.mission-panel h2{font-size:27px}.room-subtitle{margin:0 0 12px;grid-column:1/-1}.mission-copy{grid-column:1/-1;padding:10px 0}.mission-copy>.section-label{display:none}.mission-copy p{margin:0;font-size:12px}.objective-list{grid-column:1/-1;display:flex;gap:15px;flex-wrap:wrap;margin-top:7px}.objective{font-size:10px;padding:5px 0}.hint-button{grid-column:1/-1;justify-content:start;padding:9px 0;margin-top:0}.hint-box{grid-column:1/-1}.legend,.room-progress{display:none}.board-surface{height:47vh;min-height:280px;max-height:470px}.console-bar{gap:12px;padding:10px 12px}.clock-block{min-width:82px;padding-right:10px}.clock-block strong{font-size:25px}.echo-tracks{gap:5px}.echo-slot{padding:7px 6px}.echo-caption span:last-child{display:none}.action-bar .button{min-width:calc(50% - 8px);flex:1}.action-bar .button:first-child{flex:1}.action-bar .button.subtle{min-width:calc(50% - 8px);flex:1}.touch-controls{display:flex}.app-footer{font-size:7px;padding:15px 0}.app-footer>span:first-child{max-width:70%}.modal{padding:23px}.modal h2{font-size:30px}.modal p{font-size:13px}.modal-actions .button{min-width:135px}.level-grid{grid-template-columns:1fr}.chapter-card:last-child{grid-column:auto}.modal-backdrop{padding:14px}.modal{max-height:calc(100dvh - 28px)}.record-label span:first-child{font-size:7px;letter-spacing:0}}
+@media(max-width:430px){.topbar{gap:7px}.top-tools{gap:4px}.icon-btn{font-size:9px;padding:7px 6px}#journalButton{font-size:0}#journalButton #logCount{font-size:11px;margin:0}#journalButton:before{content:'▤';font-size:14px;margin-right:5px}.brand{font-size:11px}.brand-mark{padding:6px}.hero-copy h1{font-size:40px}.eyebrow{font-size:8px;letter-spacing:1px}.hero-actions .button{min-height:48px;font-size:13px}.hero-facts>div{padding:0 15px}.hero-facts strong{font-size:29px}.hero-facts strong span{font-size:9px}.hero-facts small{font-size:7px}.menu-bottom>span{max-width:55%}.menu-bottom .text-btn{font-size:10px;gap:8px}.board-tools{gap:5px!important}.board-tools .tiny-btn{padding:5px;font-size:8px}.board-top{font-size:8px;letter-spacing:0}.clock-block .section-label{font-size:7px}.record-label #cycleNumber{display:none}}
+@media(pointer:coarse){.touch-controls{display:flex}}
+.motion-options{margin:0;padding:0;border:0;min-width:0}
+.motion-options legend{font-weight:600;margin-bottom:8px}
+.motion-options label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.motion-options input{margin:0;width:18px;height:18px;accent-color:var(--teal)}
+.motion-options input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pause-motion{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:left}
+.pause-motion span:last-child{margin-left:auto;font:13px var(--mono);color:var(--muted)}
+.pause-motion[aria-checked="true"] span:last-child{color:var(--teal)}
+@media(max-width:600px){
+  .topbar{height:auto;min-height:82px;padding:12px 0;flex-wrap:wrap}
+  .top-tools{flex-wrap:wrap}
+  .top-tools .icon-btn,.modal-close{min-width:44px;min-height:44px}
+}
+
+</style>
+  
+  
+  
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandHome" aria-label="Эхо смены — главное меню"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ЭХО СМЕНЫ<small>НУЛЕВАЯ ВАХТА</small></span></button>
+      <div class="top-tools"><span class="station-id">СТАНЦИЯ / УЗЕЛ 07</span><button class="icon-btn" id="journalButton" title="Журнал станции">Журнал <span id="logCount">00</span></button><button class="icon-btn" id="helpButton" title="Управление и правила">Как играть</button><button class="icon-btn sound-btn" id="soundButton" aria-pressed="false" title="Включить звуковое сопровождение">♪ <span>Выкл.</span></button><button class="icon-btn" id="settingsButton">Настройки</button></div>
+    </header>
+
+    <main id="menuScreen" class="menu-screen">
+      <section class="hero-copy">
+        <p class="eyebrow"><span class="status-led"></span> СЕАНС ВОССТАНОВЛЕНИЯ ПАМЯТИ</p>
+        <h1>Одна смена.<br><em>Несколько тебя.</em></h1>
+        <p class="hero-description">Станция застряла в двенадцати секундах. Записывай свои маршруты, собирай команду из временных копий и верни питание в главный контур.</p>
+        <div class="hero-actions"><button class="button primary large" id="continueButton">Начать вахту <span aria-hidden="true">↗</span></button><button class="button secondary" id="levelSelectButton">Карта станции</button></div>
+        <p class="saved-note" id="savedNote">Короткое обучение — прямо в первом отсеке.</p>
+        <div class="hero-facts"><div><strong>12<span>сек.</span></strong><small>ОДИН ЦИКЛ</small></div><div><strong>3</strong><small>ТВОИХ ЭХА</small></div><div><strong>5<span>отсеков</span></strong><small>ДЕСЯТЬ ЗАДАЧ</small></div></div>
+      </section>
+      <section class="hero-visual" aria-label="Схема роботов, соединяющих энергетический контур">
+        <div class="visual-heading"><span>КОНТУР ВОССТАНОВЛЕНИЯ</span><span class="pill">АР-7</span></div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="visual-footer"><span><i class="tiny-square"></i> ТЫ — ЧАСТЬ ЦЕПИ</span><span>01 / 03 / 07</span></div>
+      </section>
+      <div class="menu-bottom"><span>Прошлая попытка — твой следующий напарник.</span><button class="text-btn" id="creditsButton">Об игре и авторе <span>↗</span></button></div>
+    </main>
+
+    <main id="gameScreen" class="game-screen" hidden>
+      <section class="mission-panel">
+        <div class="mission-heading"><p class="eyebrow" id="sectorLabel">ОТСЕК 01</p><button class="tiny-btn" id="mapButton" aria-label="Выбрать задачу">Карта ↗</button></div>
+        <h2 id="levelTitle">Пробуждение</h2><p class="room-subtitle" id="levelSubtitle"></p>
+        <div class="mission-copy"><span class="section-label">ЗАДАЧА</span><p id="missionBrief"></p></div>
+        <div class="objective-list" id="objectiveList"></div>
+        <div class="hint-box" id="hintBox" hidden></div>
+        <button class="text-btn hint-button" id="hintButton">Показать подсказку <span>?</span></button>
+        <div class="legend"><span class="section-label">ОБОЗНАЧЕНИЯ</span><div><i class="legend-dot actor"></i>АР-7 <i class="legend-dot echo"></i>Эхо <i class="legend-dot source"></i>Источник</div><div><i class="legend-dot receiver"></i>Приёмник <i class="legend-dot plate"></i>Плита <i class="legend-dot exit"></i>Выход</div></div>
+        <div class="room-progress"><span id="roomCounter">ЗАДАЧА 01 / 10</span><span id="completedCounter">0 ВОССТАНОВЛЕНО</span><div class="progress-dots" id="progressDots"></div></div>
+      </section>
+      <section class="play-panel">
+        <div class="board-top"><div><span class="live-dot"></span><span id="playStatus">ЛИНИЯ АКТИВНА</span></div><div class="board-tools"><button class="tiny-btn" id="trailsButton" aria-pressed="true">Маршруты: вкл.</button><button class="tiny-btn" id="pauseButton">Пауза <kbd>Esc</kbd></button></div></div>
+        <div class="board-surface" id="boardSurface"><canvas id="board" tabindex="0" aria-label="Игровое поле. Движение: стрелки или WASD. Пробел: записать эхо."></canvas><div class="board-tip" id="boardTip" role="status">Двигайся стрелками или WASD</div></div>
+        <div class="console-bar"><div class="clock-block"><span class="section-label">ДО СБРОСА</span><strong id="clock">12.0<span>с</span></strong></div><div class="record-track"><div class="record-label"><span><i class="record-dot"></i> ЗАПИСЬ ТЕКУЩЕЙ СМЕНЫ</span><span id="cycleNumber">ЦИКЛ 01</span></div><div class="record-line"><span id="recordFill"></span></div><div class="track-ruler"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 c</span></div></div></div>
+        <div class="echo-tracks" id="echoTracks"></div>
+        <div class="action-bar"><button class="button primary" id="commitButton">Закрепить эхо <kbd>Space</kbd></button><button class="button secondary" id="restartButton">Новый цикл <kbd>Z</kbd></button><button class="button secondary" id="undoButton">Убрать эхо <kbd>X</kbd></button><button class="button subtle" id="resetButton" title="Очистить все эха и начать задачу заново">Сброс <kbd>R</kbd></button></div>
+        <div class="touch-controls" aria-label="Экранные стрелки"><button data-dir="up" aria-label="Вверх">↑</button><div><button data-dir="left" aria-label="Влево">←</button><button data-dir="down" aria-label="Вниз">↓</button><button data-dir="right" aria-label="Вправо">→</button></div><span>Держи направление для движения</span></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span id="footerMessage">АРХИВ ВАХТЫ / НИ ОДИН МАРШРУТ НЕ ПРОПАДАЕТ ЗРЯ</span><span>ЭХО СМЕНЫ <b>1.0</b></span></footer>
+  </div>
+  <div class="modal-backdrop" id="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"><div class="modal-top"><span class="eyebrow" id="modalTag">СЛУЖЕБНЫЙ КАНАЛ</span><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Для игры необходимо включить JavaScript в браузере.</noscript>
+<script>
+/*
+ * «Эхо смены: Нулевая вахта» — deterministic grid/circuit simulation.
+ * Written for this project. No DOM, timers, storage, network or random values.
+ * All commands mutate their state and return it. Rendering owns the 200 ms clock.
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.EchoShiftEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const TICK_SECONDS = 0.2;
+  const CYCLE_TICKS = 60;
+  const CYCLE_SECONDS = 12;
+  const MAX_ECHOES = 3;
+  const LINK_RANGE = 3;
+  const DIRECTIONS = Object.freeze({
+    up: Object.freeze({ x: 0, y: -1 }),
+    down: Object.freeze({ x: 0, y: 1 }),
+    left: Object.freeze({ x: -1, y: 0 }),
+    right: Object.freeze({ x: 1, y: 0 })
+  });
+
+  const point = p => ({ x: p.x, y: p.y });
+  const same = (a, b) => a.x === b.x && a.y === b.y;
+  const inside = (level, p) => Number.isInteger(p.x) && Number.isInteger(p.y) &&
+    p.y >= 0 && p.y < level.rows.length && p.x >= 0 && p.x < level.rows[0].length;
+  const wall = (level, p) => !inside(level, p) || level.rows[p.y][p.x] === '#';
+  const requires = value => ({
+    receivers: (value && value.receivers || []).map(String),
+    plates: (value && value.plates || []).map(String)
+  });
+  const copy = value => JSON.parse(JSON.stringify(value));
+
+  function normalizeLevel(input) {
+    if (!input || !Array.isArray(input.rows) || input.rows.length < 1 ||
+        typeof input.rows[0] !== 'string' || input.rows[0].length < 1) {
+      throw new TypeError('Уровень должен содержать непустую прямоугольную карту rows.');
+    }
+    const width = input.rows[0].length;
+    if (input.rows.some(row => typeof row !== 'string' || row.length !== width)) {
+      throw new TypeError('Все строки карты должны иметь одинаковую длину.');
+    }
+    const level = Object.assign({}, input, {
+      rows: input.rows.slice(),
+      start: point(input.start || {}),
+      exit: point(input.exit || {}),
+      goal: requires(input.goal && input.goal.requires || input.goal),
+      sources: (input.sources || []).map(s => Object.assign({}, s, {
+        id: String(s.id), pulse: s.pulse ? Object.assign({}, s.pulse) : undefined
+      })),
+      receivers: (input.receivers || []).map(r => Object.assign({}, r, {
+        id: String(r.id),
+        latch: Boolean(r.latch),
+        chargeTicks: Math.max(1, Math.floor(Number(r.chargeTicks) || 1))
+      })),
+      plates: (input.plates || []).map(p => Object.assign({}, p, { id: String(p.id) })),
+      doors: (input.doors || []).map(d => Object.assign({}, d, {
+        id: String(d.id), requires: requires(d.requires)
+      })),
+      insulators: (input.insulators || []).map(point),
+      relays: (input.relays || []).map(point),
+      logs: (input.logs || []).map(l => Object.assign({}, l, { id: String(l.id) }))
+    });
+    const placed = [level.start, level.exit].concat(level.sources, level.receivers,
+      level.plates, level.doors, level.insulators, level.relays, level.logs);
+    if (placed.some(p => wall(level, p))) {
+      throw new TypeError('Старт, выход и игровые объекты должны находиться на проходимых клетках.');
+    }
+    for (const kind of ['sources', 'receivers', 'plates', 'doors', 'logs']) {
+      const ids = level[kind].map(item => item.id);
+      if (new Set(ids).size !== ids.length || ids.some(id => id === 'undefined' || !id)) {
+        throw new TypeError('Внутри ' + kind + ' нужны уникальные непустые id.');
+      }
+    }
+    for (const s of level.sources) {
+      if (!s.pulse) continue;
+      const p = s.pulse;
+      if (!Number.isInteger(p.period) || p.period < 1 || !Number.isInteger(p.on) ||
+          p.on < 0 || p.on > p.period || (p.offset != null && !Number.isInteger(p.offset))) {
+        throw new TypeError('Пульс источника задаётся целыми period > 0, 0 ≤ on ≤ period и offset.');
+      }
+    }
+    for (const condition of [level.goal].concat(level.doors.map(d => d.requires))) {
+      if (condition.receivers.some(id => !level.receivers.some(r => r.id === id)) ||
+          condition.plates.some(id => !level.plates.some(p => p.id === id))) {
+        throw new TypeError('Условие двери или выхода ссылается на отсутствующий объект.');
+      }
+    }
+    return level;
+  }
+
+  function event(state, type, message, extra) {
+    const item = Object.assign({ type, message }, extra || {});
+    state.events.push(item);
+    state.lastEvent = item;
+    return item;
+  }
+
+  function beginCommand(state, type, direction) {
+    state.events = [];
+    state.lastEvent = null;
+    const action = { type, tick: state.tick, cycle: state.cycles };
+    if (type === 'tick') action.direction = direction;
+    state.trace.push(action);
+  }
+
+  function sourceActive(source, tickIndex) {
+    if (!source.pulse) return true;
+    const p = source.pulse;
+    const phase = ((tickIndex + (p.offset || 0)) % p.period + p.period) % p.period;
+    return phase < p.on;
+  }
+
+  function ghostPositions(state) {
+    return state.echoes.map(echo => {
+      const index = Math.min(state.tick, echo.frames.length - 1);
+      const p = echo.frames[Math.max(0, index)];
+      return { id: echo.id, x: p.x, y: p.y };
+    });
+  }
+
+  function clearLine(level, a, b) {
+    const distance = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+    if ((a.x !== b.x && a.y !== b.y) || distance > LINK_RANGE) return false;
+    if (distance === 0) return true;
+    const dx = Math.sign(b.x - a.x), dy = Math.sign(b.y - a.y);
+    for (let step = 1; step < distance; step++) {
+      if (wall(level, { x: a.x + dx * step, y: a.y + dy * step })) return false;
+    }
+    return true;
+  }
+
+  function conditionsMet(condition, receivers, plates) {
+    return condition.receivers.every(id => Boolean(receivers[id])) &&
+      condition.plates.every(id => Boolean(plates[id]));
+  }
+
+  /* Pure snapshot. In particular, repeatedly calling this never charges a receiver. */
+  function getPower(state) {
+    const level = state.level;
+    const ghosts = ghostPositions(state);
+    const actors = [{ id: 'player', type: 'player', x: state.player.x, y: state.player.y }]
+      .concat(ghosts.map(p => ({ id: 'echo:' + p.id, type: 'echo', x: p.x, y: p.y, echoId: p.id })));
+    const nodes = level.sources.map(s => ({
+      id: 'source:' + s.id, objectId: s.id, type: 'source', x: s.x, y: s.y,
+      active: sourceActive(s, state.tick), powered: false
+    })).concat(level.receivers.map(r => ({
+      id: 'receiver:' + r.id, objectId: r.id, type: 'receiver', x: r.x, y: r.y,
+      powered: false
+    })), actors.filter(a => !level.insulators.some(p => same(p, a)))
+      .map(a => Object.assign({ powered: false }, a)));
+    const neighbours = nodes.map(() => []);
+    const edges = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        if (!clearLine(level, nodes[i], nodes[j])) continue;
+        neighbours[i].push(j); neighbours[j].push(i);
+        edges.push([i, j]);
+      }
+    }
+    const reached = new Set(), queue = [];
+    for (let i = 0; i < nodes.length; i++) {
+      if (nodes[i].type === 'source' && nodes[i].active) {
+        reached.add(i); queue.push(i);
+      }
+    }
+    for (let head = 0; head < queue.length; head++) {
+      for (const next of neighbours[queue[head]]) {
+        if (!reached.has(next)) { reached.add(next); queue.push(next); }
+      }
+    }
+    nodes.forEach((node, i) => { node.powered = reached.has(i); });
+    const receiverLive = {}, receiverPowered = {}, plates = {}, doorOpen = {};
+    for (const receiver of level.receivers) {
+      receiverLive[receiver.id] = nodes.some(n => n.id === 'receiver:' + receiver.id && n.powered);
+      receiverPowered[receiver.id] = receiver.latch ? Boolean(state.latched[receiver.id]) : receiverLive[receiver.id];
+    }
+    for (const plate of level.plates) {
+      plates[plate.id] = actors.some(a => same(a, plate));
+    }
+    for (const door of level.doors) {
+      doorOpen[door.id] = conditionsMet(door.requires, receiverPowered, plates);
+    }
+    const links = edges.map(([i, j]) => ({
+      from: { id: nodes[i].id, x: nodes[i].x, y: nodes[i].y },
+      to: { id: nodes[j].id, x: nodes[j].x, y: nodes[j].y },
+      powered: reached.has(i) && reached.has(j)
+    }));
+    return { nodes, links, receiverLive, receiverPowered, plates, doorOpen, ghostPositions: ghosts };
+  }
+
+  function refresh(state) {
+    const power = getPower(state);
+    state.power = power;
+    for (const key of ['nodes', 'links', 'receiverLive', 'receiverPowered', 'plates', 'doorOpen', 'ghostPositions']) {
+      state[key] = power[key];
+    }
+    return power;
+  }
+
+  function chargeReceivers(state) {
+    const power = getPower(state);
+    for (const r of state.level.receivers) {
+      if (!r.latch) continue;
+      if (state.latched[r.id]) { state.charge[r.id] = r.chargeTicks; continue; }
+      state.charge[r.id] = power.receiverLive[r.id] ? Math.min(r.chargeTicks, (state.charge[r.id] || 0) + 1) : 0;
+      if (state.charge[r.id] >= r.chargeTicks) {
+        state.latched[r.id] = true;
+        event(state, 'receiver-latched', 'Реле «' + (r.label || r.id) + '» зафиксировано.', { id: r.id });
+      }
+    }
+    refresh(state);
+  }
+
+  function createState(input) {
+    const level = normalizeLevel(input);
+    const state = {
+      level, player: point(level.start), tick: 0,
+      echoes: [], recording: [point(level.start)], status: 'playing',
+      moves: 0, cycles: 1, ticksTotal: 0, commits: 0, maxEchoes: 0, nextEchoId: 1,
+      latched: {}, charge: {}, collectedLogs: {},
+      plates: {}, receiverLive: {}, receiverPowered: {}, doorOpen: {},
+      nodes: [], links: [], ghostPositions: [], events: [], lastEvent: null, trace: []
+    };
+    for (const r of level.receivers) {
+      state.latched[r.id] = false;
+      state.charge[r.id] = 0;
+    }
+    refresh(state);
+    return state;
+  }
+
+  function restartInternal(state, reason) {
+    state.player = point(state.level.start);
+    state.tick = 0;
+    state.recording = [point(state.player)];
+    state.cycles++;
+    for (const receiver of state.level.receivers) {
+      if (!state.latched[receiver.id]) state.charge[receiver.id] = 0;
+    }
+    refresh(state);
+    event(state, 'cycle-restarted', 'Новый цикл. Эхо повторяют свои маршруты.', { reason, cycle: state.cycles });
+  }
+
+  function saveEcho(state, automatic) {
+    if (state.echoes.length >= MAX_ECHOES) return false;
+    const frames = state.recording.map(point);
+    const last = point(frames[frames.length - 1]);
+    while (frames.length < CYCLE_TICKS + 1) frames.push(point(last));
+    const echo = { id: state.nextEchoId++, frames: frames.slice(0, CYCLE_TICKS + 1), recordedTicks: state.tick, automatic: Boolean(automatic) };
+    state.echoes.push(echo);
+    state.commits++;
+    state.maxEchoes = Math.max(state.maxEchoes, state.echoes.length);
+    event(state, 'echo-created', 'Эхо ' + state.echoes.length + ' запомнило маршрут.', { id: echo.id, count: state.echoes.length, automatic: Boolean(automatic) });
+    return true;
+  }
+
+  function tick(state, direction) {
+    if (state.status !== 'playing') return state;
+    if (direction == null || direction === 'wait') direction = null;
+    if (direction !== null && !Object.prototype.hasOwnProperty.call(DIRECTIONS, direction)) {
+      throw new TypeError('Направление должно быть up, down, left, right или null.');
+    }
+    beginCommand(state, 'tick', direction);
+    const before = refresh(state);
+    if (direction) {
+      const delta = DIRECTIONS[direction];
+      const target = { x: state.player.x + delta.x, y: state.player.y + delta.y };
+      const door = state.level.doors.find(d => same(d, target));
+      if (!wall(state.level, target) && (!door || before.doorOpen[door.id])) {
+        state.player = target;
+        state.moves++;
+      } else {
+        event(state, 'blocked', door ? 'Проход пока закрыт.' : 'Здесь корпус станции.', { x: target.x, y: target.y });
+      }
+    }
+    state.tick++;
+    state.ticksTotal++;
+    state.recording.push(point(state.player));
+    chargeReceivers(state);
+    for (const log of state.level.logs) {
+      if (!state.collectedLogs[log.id] && same(state.player, log)) {
+        state.collectedLogs[log.id] = true;
+        event(state, 'log-found', log.text || '', { id: log.id, title: log.title || 'Запись смены', text: log.text || '' });
+      }
+    }
+    if (same(state.player, state.level.exit) && conditionsMet(state.level.goal, state.receiverPowered, state.plates)) {
+      state.status = 'won';
+      event(state, 'won', 'Контур восстановлен. Отсек пройден.', { levelId: state.level.id });
+      return state;
+    }
+    if (state.tick >= CYCLE_TICKS) {
+      const added = saveEcho(state, true);
+      restartInternal(state, added ? 'auto-record' : 'auto-limit');
+    }
+    return state;
+  }
+
+  function commitEcho(state) {
+    if (state.status !== 'playing') return state;
+    beginCommand(state, 'commit');
+    if (!saveEcho(state, false)) {
+      event(state, 'echo-limit', 'Уже записаны три эха. Удали последнее или начни новый цикл.', { count: state.echoes.length, limit: MAX_ECHOES });
+      return state;
+    }
+    restartInternal(state, 'commit');
+    return state;
+  }
+
+  function restartCycle(state) {
+    if (state.status !== 'playing') return state;
+    beginCommand(state, 'restart');
+    restartInternal(state, 'manual');
+    return state;
+  }
+
+  function undoEcho(state) {
+    if (state.status !== 'playing') return state;
+    beginCommand(state, 'undo');
+    if (!state.echoes.length) {
+      event(state, 'echo-empty', 'Сохранённых эхо пока нет.');
+      return state;
+    }
+    const removed = state.echoes.pop();
+    event(state, 'echo-removed', 'Последнее эхо удалено.', { id: removed.id, count: state.echoes.length });
+    restartInternal(state, 'undo');
+    return state;
+  }
+
+  function resetState(level) {
+    return createState(level);
+  }
+
+  function exportTrace(state) {
+    return copy({
+      schema: 'echo-shift-trace-v1', levelId: state.level.id,
+      tickSeconds: TICK_SECONDS, cycleTicks: CYCLE_TICKS,
+      status: state.status, tick: state.tick, player: state.player,
+      stats: { cycles: state.cycles, ticks: state.ticksTotal, moves: state.moves, commits: state.commits, maxEchoes: state.maxEchoes },
+      echoes: state.echoes, recording: state.recording,
+      latched: state.latched, charge: state.charge, collectedLogs: state.collectedLogs,
+      actions: state.trace
+    });
+  }
+
+  return Object.freeze({
+    TICK_SECONDS, CYCLE_TICKS, CYCLE_SECONDS, MAX_ECHOES, LINK_RANGE, DIRECTIONS,
+    createState, tick, commitEcho, restartCycle, undoEcho, resetState, getPower, exportTrace,
+    sourceActive
+  });
+});
+
+</script>
+<script>
+/* Original campaign data for «Эхо смены: Нулевая вахта». */
+(function (root, factory) {
+  const data = factory();
+  if (typeof module === "object" && module.exports) module.exports = data;
+  if (root) root.EchoShiftLevels = data;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  return {
+  "levels": [
+    {
+      "sources": [],
+      "receivers": [],
+      "plates": [
+        {
+          "id": "post",
+          "x": 3,
+          "y": 3,
+          "label": "ПОСТ"
+        }
+      ],
+      "doors": [
+        {
+          "id": "шлюз-1",
+          "x": 7,
+          "y": 4,
+          "requires": {
+            "plates": [
+              "post"
+            ],
+            "receivers": []
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [],
+      "logs": [
+        {
+          "id": "log-01",
+          "x": 2,
+          "y": 2,
+          "title": "Ведомость смены",
+          "text": "АР-7, ты заступил в 03:17. Никто не опоздал. Просто следующая минута так и не наступила. — Смотритель"
+        }
+      ],
+      "goal": {
+        "receivers": [],
+        "plates": []
+      },
+      "id": "s1-a",
+      "sector": 1,
+      "title": "Пост дежурного",
+      "subtitle": "Один робот. Две смены.",
+      "objective": "Оставь эхо на плите и пройди через шлюз.",
+      "brief": "Стрелки или WASD двигают АР-7. Дойди до круглой плиты слева от шлюза и нажми пробел: запись станет эхом. Во втором цикле иди к выходу — копия займёт твой пост.",
+      "hint": "От старта: три шага вверх, один вправо — плита. Нажми пробел. Теперь обойди нижние стойки справа и войди в открытый шлюз.",
+      "lesson": {
+        "title": "Запиши свою первую смену",
+        "text": "Пробел завершает запись раньше 12 секунд. Эхо повторит путь и останется в последней точке до конца цикла."
+      },
+      "parEchoes": 1,
+      "rows": [
+        "#############",
+        "#......#....#",
+        "#......#....#",
+        "#......#....#",
+        "#...........#",
+        "#...##.#....#",
+        "#......#....#",
+        "#......#....#",
+        "#############"
+      ],
+      "start": {
+        "x": 2,
+        "y": 6
+      },
+      "exit": {
+        "x": 10,
+        "y": 4
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "supply",
+          "x": 2,
+          "y": 4,
+          "label": "ИСТОЧНИК"
+        }
+      ],
+      "receivers": [
+        {
+          "id": "gate-power",
+          "x": 8,
+          "y": 4,
+          "label": "ПРИЁМНИК"
+        }
+      ],
+      "plates": [],
+      "doors": [
+        {
+          "id": "gate-2",
+          "x": 10,
+          "y": 4,
+          "requires": {
+            "receivers": [
+              "gate-power"
+            ],
+            "plates": []
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [
+        {
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-02",
+          "x": 3,
+          "y": 1,
+          "title": "Не призраки",
+          "text": "Эхо не знает, что смена закончилась. Оно хранит твой путь, а не твои мысли. Не проси его выбрать другую дорогу — запиши её сам."
+        }
+      ],
+      "goal": {
+        "receivers": [],
+        "plates": []
+      },
+      "id": "s1-b",
+      "sector": 1,
+      "title": "Живой провод",
+      "subtitle": "Протяни ток через себя.",
+      "objective": "Соедини источник с приёмником и открой правый шлюз.",
+      "brief": "Робот и его эхо проводят энергию по прямой на расстояние до трёх клеток. Оставь копию на медном посту между источником и приёмником. Стены разрывают линию, диагональных связей нет.",
+      "hint": "От старта поднимись на две клетки и иди вправо на три. На медном посту закрепи эхо. Во втором цикле обойди снизу и справа: источник → эхо → приёмник останутся связаны.",
+      "lesson": {
+        "title": "Цепь из прошлого",
+        "text": "Медная отметка — подсказка для позиции. Сама по себе она не проводит энергию; на ней должен находиться робот или эхо."
+      },
+      "parEchoes": 1,
+      "rows": [
+        "###############",
+        "#...#.....#...#",
+        "#...#.....#...#",
+        "#.........#...#",
+        "#.............#",
+        "#.........#...#",
+        "#......#..#...#",
+        "#......#..#...#",
+        "###############"
+      ],
+      "start": {
+        "x": 2,
+        "y": 6
+      },
+      "exit": {
+        "x": 12,
+        "y": 4
+      }
+    },
+    {
+      "sources": [],
+      "receivers": [],
+      "plates": [
+        {
+          "id": "left-post",
+          "x": 3,
+          "y": 7,
+          "label": "ЛЕВЫЙ"
+        },
+        {
+          "id": "right-post",
+          "x": 11,
+          "y": 7,
+          "label": "ПРАВЫЙ"
+        }
+      ],
+      "doors": [
+        {
+          "id": "twin-gate",
+          "x": 7,
+          "y": 4,
+          "requires": {
+            "plates": [
+              "left-post",
+              "right-post"
+            ],
+            "receivers": []
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [],
+      "logs": [
+        {
+          "id": "log-03",
+          "x": 7,
+          "y": 9,
+          "title": "Парная проверка",
+          "text": "Раньше здесь дежурили вдвоём. Один говорил «держу», второй отвечал «принял». Сегодня произнеси обе реплики, только в разных сменах."
+        }
+      ],
+      "goal": {
+        "plates": [
+          "left-post",
+          "right-post"
+        ],
+        "receivers": []
+      },
+      "id": "s2-a",
+      "sector": 2,
+      "title": "Два ключа",
+      "subtitle": "Посты должны совпасть во времени.",
+      "objective": "Удерживай обе плиты, пока текущая смена проходит центральный шлюз.",
+      "brief": "В журнал помещаются три записи. Закрепи первую на левом посту, вторую — на правом. Каждая новая смена запускает все записи с самого начала.",
+      "hint": "Запись 1: один шаг вверх и четыре влево. Запись 2: один вверх и четыре вправо. В третьем цикле дождись, пока оба эха займут плиты, и иди вверх через центральный шлюз.",
+      "lesson": {
+        "title": "Совместная работа",
+        "text": "X удаляет последнее эхо. Z начинает текущую запись заново, сохраняя уже закреплённые эха. R полностью перезапускает комнату."
+      },
+      "parEchoes": 2,
+      "rows": [
+        "###############",
+        "#.............#",
+        "#..#.......#..#",
+        "#.............#",
+        "#######.#######",
+        "#.###.....###.#",
+        "#.....#.#.....#",
+        "#.............#",
+        "#.............#",
+        "#.............#",
+        "###############"
+      ],
+      "start": {
+        "x": 7,
+        "y": 8
+      },
+      "exit": {
+        "x": 7,
+        "y": 2
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "feed",
+          "x": 2,
+          "y": 7,
+          "label": "МАГИСТРАЛЬ"
+        }
+      ],
+      "receivers": [
+        {
+          "id": "bend-power",
+          "x": 8,
+          "y": 4,
+          "label": "КОНТУР"
+        }
+      ],
+      "plates": [],
+      "doors": [
+        {
+          "id": "bend-gate",
+          "x": 10,
+          "y": 4,
+          "requires": {
+            "receivers": [
+              "bend-power"
+            ],
+            "plates": []
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-04",
+          "x": 2,
+          "y": 1,
+          "title": "Смотритель",
+          "text": "Я не голос человека. Я диспетчерская запись. Когда авария обрезала связь, люди успели выйти. Станцию забыли выключить, и я остался досчитывать смену."
+        }
+      ],
+      "goal": {
+        "receivers": [],
+        "plates": []
+      },
+      "id": "s2-b",
+      "sector": 2,
+      "title": "Поворот магистрали",
+      "subtitle": "Ток тоже умеет ждать.",
+      "objective": "Собери цепь с двумя поворотными постами.",
+      "brief": "Энергия проходит через несколько копий подряд. Нужна непрерывная цепь: источник, нижний пост, верхний пост, приёмник. Последняя смена сможет уйти к выходу.",
+      "hint": "Первое эхо оставь на нижнем медном посту: вверх, три вправо. Второе — там же, затем ещё три вверх. После двух записей иди по нижнему проходу направо и к шлюзу.",
+      "lesson": {
+        "title": "Повороты цепи",
+        "text": "Связи идут только по горизонтали или вертикали. У каждого узла может быть несколько связей, если между ними нет стены."
+      },
+      "parEchoes": 2,
+      "rows": [
+        "###############",
+        "#.........#...#",
+        "#..#......#...#",
+        "#..#......#...#",
+        "#..#..........#",
+        "#.........#...#",
+        "#.....##..#...#",
+        "#.........#...#",
+        "#.........#...#",
+        "#.........#...#",
+        "###############"
+      ],
+      "start": {
+        "x": 2,
+        "y": 8
+      },
+      "exit": {
+        "x": 12,
+        "y": 2
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "pulse",
+          "x": 2,
+          "y": 5,
+          "label": "ИМПУЛЬС",
+          "pulse": {
+            "period": 20,
+            "on": 10,
+            "offset": 0
+          }
+        }
+      ],
+      "receivers": [
+        {
+          "id": "memory",
+          "x": 8,
+          "y": 5,
+          "label": "ПАМЯТЬ",
+          "latch": true,
+          "chargeTicks": 5
+        }
+      ],
+      "plates": [],
+      "doors": [
+        {
+          "id": "memory-gate",
+          "x": 9,
+          "y": 5,
+          "requires": {
+            "receivers": [
+              "memory"
+            ],
+            "plates": []
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-05",
+          "x": 7,
+          "y": 7,
+          "title": "Провал напряжения",
+          "text": "Аварийный генератор не сломан. Он экономит остаток топлива. Не торопи его: за двенадцать секунд у каждого импульса будет ещё одна попытка."
+        }
+      ],
+      "goal": {
+        "receivers": [
+          "memory"
+        ],
+        "plates": []
+      },
+      "id": "s3-a",
+      "sector": 3,
+      "title": "Окно питания",
+      "subtitle": "Не каждый сигнал должен гореть вечно.",
+      "objective": "Заряди реле памяти и доберись до выхода.",
+      "brief": "Источник работает импульсами: две секунды включён, две выключен. Реле с кольцом нужно питать одну секунду подряд. После зарядки оно запоминает результат даже при новом цикле.",
+      "hint": "Встань на медный пост между источником и реле: три вверх, три вправо. Дождись, пока кольцо полностью заполнится. После этого можешь уходить к правому шлюзу без эха.",
+      "lesson": {
+        "title": "Реле памяти",
+        "text": "Пока кольцо не заполнено, обрыв питания сбрасывает заряд. Зафиксированное реле сохраняется между циклами; полный перезапуск R очищает его."
+      },
+      "parEchoes": 0,
+      "rows": [
+        "#############",
+        "#........#..#",
+        "#.##..##.#..#",
+        "#........#..#",
+        "#........#..#",
+        "#...........#",
+        "#........#..#",
+        "#...#....#..#",
+        "#...##...#..#",
+        "#........#..#",
+        "#############"
+      ],
+      "start": {
+        "x": 2,
+        "y": 8
+      },
+      "exit": {
+        "x": 10,
+        "y": 2
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "upper-feed",
+          "x": 2,
+          "y": 3,
+          "label": "ЛИНИЯ A",
+          "pulse": {
+            "period": 20,
+            "on": 10,
+            "offset": 0
+          }
+        },
+        {
+          "id": "lower-feed",
+          "x": 2,
+          "y": 7,
+          "label": "ЛИНИЯ B",
+          "pulse": {
+            "period": 20,
+            "on": 10,
+            "offset": 10
+          }
+        }
+      ],
+      "receivers": [
+        {
+          "id": "upper-memory",
+          "x": 8,
+          "y": 3,
+          "label": "ПАМЯТЬ A",
+          "latch": true,
+          "chargeTicks": 5
+        },
+        {
+          "id": "lower-memory",
+          "x": 8,
+          "y": 7,
+          "label": "ПАМЯТЬ B",
+          "latch": true,
+          "chargeTicks": 5
+        }
+      ],
+      "plates": [
+        {
+          "id": "duty-post",
+          "x": 2,
+          "y": 9,
+          "label": "ДЕЖУРНЫЙ"
+        }
+      ],
+      "doors": [
+        {
+          "id": "phase-gate",
+          "x": 11,
+          "y": 5,
+          "requires": {
+            "receivers": [
+              "upper-memory",
+              "lower-memory"
+            ],
+            "plates": [
+              "duty-post"
+            ]
+          }
+        }
+      ],
+      "insulators": [],
+      "relays": [
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-06",
+          "x": 15,
+          "y": 2,
+          "title": "Не потерянное время",
+          "text": "В буфере осталось место только для трёх смен. Береги его. Иногда правильнее сохранить результат, чем заставлять прошлое бесконечно выполнять ту же работу."
+        }
+      ],
+      "goal": {
+        "receivers": [
+          "upper-memory",
+          "lower-memory"
+        ],
+        "plates": [
+          "duty-post"
+        ]
+      },
+      "id": "s3-b",
+      "sector": 3,
+      "title": "Противофаза",
+      "subtitle": "Два окна, один план.",
+      "objective": "Заряди оба реле и удержи дежурный пост.",
+      "brief": "Верхняя и нижняя линии включаются по очереди. Закрепи эхо на круглом посту, затем последовательно заряди оба реле. Копии нужны не на каждой линии: память умеет удерживать результат за них.",
+      "hint": "От старта два влево, четыре вниз и пробел — дежурный пост занят. Затем: два вверх, один вправо, дождись верхнего реле. Четыре вниз — нижний пост; дождись второго реле. Обойди центральный шкаф справа и войди в центральный шлюз.",
+      "lesson": {
+        "title": "Последовательность вместо спешки",
+        "text": "У противофазных источников нет общего окна питания. Оба результата можно сохранить в реле и спокойно собрать условие выхода."
+      },
+      "parEchoes": 1,
+      "rows": [
+        "#################",
+        "#..........#....#",
+        "#..........#....#",
+        "#..........#..#.#",
+        "#..........#....#",
+        "#.....###.......#",
+        "#..........#....#",
+        "#..........#..###",
+        "#..........#....#",
+        "#..........#....#",
+        "#################"
+      ],
+      "start": {
+        "x": 4,
+        "y": 5
+      },
+      "exit": {
+        "x": 14,
+        "y": 5
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "left-bus",
+          "x": 2,
+          "y": 5,
+          "label": "ВВОД"
+        }
+      ],
+      "receivers": [
+        {
+          "id": "right-bus",
+          "x": 8,
+          "y": 5,
+          "label": "ВЫВОД"
+        }
+      ],
+      "plates": [],
+      "doors": [
+        {
+          "id": "cold-gate",
+          "x": 10,
+          "y": 5,
+          "requires": {
+            "receivers": [
+              "right-bus"
+            ],
+            "plates": []
+          }
+        }
+      ],
+      "insulators": [
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "relays": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 2
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-07",
+          "x": 2,
+          "y": 9,
+          "title": "Сухой проход",
+          "text": "Роботов не бьёт током. Но если контур замкнут неверно, станция просто не понимает, что ты сделал. Иногда забота о себе выглядит как шаг в сторону."
+        }
+      ],
+      "goal": {
+        "receivers": [],
+        "plates": []
+      },
+      "id": "s4-a",
+      "sector": 4,
+      "title": "Холодный настил",
+      "subtitle": "Иногда путь короче, чем цепь.",
+      "objective": "Проведи энергию над изолирующей полосой.",
+      "brief": "Синяя штриховка — изолирующий пол. По нему можно ходить, но стоящий там робот не участвует в цепи. Сам луч над такой клеткой проходит. Построй верхний обход из трёх копий.",
+      "hint": "Три записи: шесть вверх; шесть вверх и три вправо; шесть вверх и шесть вправо. На всех трёх медных постах должны стоять копии. Последней сменой обойди нижний шкаф и иди к правому шлюзу.",
+      "lesson": {
+        "title": "Изолятор",
+        "text": "Изолирующий пол не опасен и не уничтожает запись. Он только временно исключает стоящего на нём участника из энергетической сети."
+      },
+      "parEchoes": 3,
+      "rows": [
+        "###############",
+        "#.........#...#",
+        "#.........#.#.#",
+        "#.........#.#.#",
+        "#...###...#...#",
+        "#.............#",
+        "#.........#...#",
+        "#...##....#...#",
+        "#.........#...#",
+        "#.........#...#",
+        "###############"
+      ],
+      "start": {
+        "x": 2,
+        "y": 8
+      },
+      "exit": {
+        "x": 12,
+        "y": 5
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "north-in",
+          "x": 2,
+          "y": 2,
+          "label": "СЕВЕР"
+        }
+      ],
+      "receivers": [
+        {
+          "id": "south-out",
+          "x": 11,
+          "y": 8,
+          "label": "ЮГ"
+        }
+      ],
+      "plates": [],
+      "doors": [],
+      "insulators": [
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "relays": [
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-08",
+          "x": 14,
+          "y": 8,
+          "title": "Четвёртая роль",
+          "text": "Я всё искал лишнюю запись. А нужна была не запись. Нужен был тот, кто сможет сделать последний шаг, пока остальные держат свои посты. — Смотритель"
+        }
+      ],
+      "goal": {
+        "receivers": [
+          "south-out"
+        ],
+        "plates": []
+      },
+      "id": "s4-b",
+      "sector": 4,
+      "title": "Живая перемычка",
+      "subtitle": "Последний узел — твоя нынешняя смена.",
+      "objective": "Займи выход и сам стань последним проводником.",
+      "brief": "Три эха займут северную магистраль. Но до приёмника всё ещё останется разрыв. Выход расположен на последнем посту: текущий АР-7 должен замкнуть его собственным корпусом.",
+      "hint": "Эха на трёх верхних постах: шесть вверх и три, шесть или девять вправо. Затем обойди центральную стену снизу, поднимись к выходу и дождись последнего эха.",
+      "lesson": {
+        "title": "Ты тоже часть схемы",
+        "text": "Выход может ждать не открытую дверь, а выполнение энергетического условия. Текущий робот проводит ток наравне со своими копиями."
+      },
+      "parEchoes": 3,
+      "rows": [
+        "#################",
+        "#...............#",
+        "#.............#.#",
+        "#.....#.......#.#",
+        "#..##.#.......#.#",
+        "#.....#.......#.#",
+        "#..##.#.........#",
+        "#.....#.........#",
+        "#...............#",
+        "#...............#",
+        "#################"
+      ],
+      "start": {
+        "x": 2,
+        "y": 8
+      },
+      "exit": {
+        "x": 11,
+        "y": 5
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "distributor",
+          "x": 8,
+          "y": 5,
+          "label": "ВВОД"
+        }
+      ],
+      "receivers": [
+        {
+          "id": "west-wing",
+          "x": 2,
+          "y": 2,
+          "label": "ЗАПАД"
+        },
+        {
+          "id": "east-wing",
+          "x": 14,
+          "y": 2,
+          "label": "ВОСТОК"
+        },
+        {
+          "id": "south-wing",
+          "x": 8,
+          "y": 8,
+          "label": "ЮГ"
+        }
+      ],
+      "plates": [],
+      "doors": [],
+      "insulators": [],
+      "relays": [
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-09",
+          "x": 5,
+          "y": 9,
+          "title": "За пределом буфера",
+          "text": "Три зелёных сектора. На внешней антенне появился настоящий рассвет. Остался реактор: после него счётчик впервые покажет 03:18."
+        }
+      ],
+      "goal": {
+        "receivers": [
+          "west-wing",
+          "east-wing",
+          "south-wing"
+        ],
+        "plates": []
+      },
+      "id": "s5-a",
+      "sector": 5,
+      "title": "Распределитель",
+      "subtitle": "Один ввод — три направления.",
+      "objective": "Подай питание на оба крыла и вернись к центральному выходу.",
+      "brief": "Цепь может ветвиться. Северное эхо получит ток от центрального ввода, два боковых передадут его крыльям. Пока они держат схему, твоя последняя смена вернётся в южный узел.",
+      "hint": "Первая запись: семь вверх. Вторая: семь вверх и три влево. Третья: семь вверх и три вправо. Потом встань на центральный выход и дождись, когда оба крыла загорятся.",
+      "lesson": {
+        "title": "Разветвление",
+        "text": "Сигнал не расходуется и не выбирает единственный путь: все доступные узлы одной связной цепи получают питание одновременно."
+      },
+      "parEchoes": 3,
+      "rows": [
+        "#################",
+        "#...............#",
+        "#...............#",
+        "#...............#",
+        "#######...#######",
+        "#######...#######",
+        "#######...#######",
+        "#####.......#####",
+        "#####.......#####",
+        "#####.......#####",
+        "#################"
+      ],
+      "start": {
+        "x": 8,
+        "y": 9
+      },
+      "exit": {
+        "x": 8,
+        "y": 7
+      }
+    },
+    {
+      "sources": [
+        {
+          "id": "last-pulse",
+          "x": 2,
+          "y": 8,
+          "label": "ПОСЛЕДНИЙ ИМПУЛЬС",
+          "pulse": {
+            "period": 20,
+            "on": 12,
+            "offset": 0
+          }
+        }
+      ],
+      "receivers": [
+        {
+          "id": "transfer",
+          "x": 11,
+          "y": 5,
+          "label": "ШИНА"
+        },
+        {
+          "id": "reactor",
+          "x": 14,
+          "y": 2,
+          "label": "РЕАКТОР",
+          "latch": true,
+          "chargeTicks": 6
+        }
+      ],
+      "plates": [],
+      "doors": [],
+      "insulators": [
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "relays": [
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-10",
+          "x": 14,
+          "y": 9,
+          "title": "Следующая смена",
+          "text": "Когда всё закончится, не оставляй себе копию на подмену. У тебя будет настоящее завтра. Мне достаточно услышать, как ты закрываешь дверь. — Смотритель"
+        }
+      ],
+      "goal": {
+        "receivers": [
+          "reactor"
+        ],
+        "plates": []
+      },
+      "id": "s5-b",
+      "sector": 5,
+      "title": "Нулевая вахта",
+      "subtitle": "Пусть следующая секунда случится.",
+      "objective": "Удержи последнюю цепь и запусти память реактора.",
+      "brief": "Три копии удержат изгиб магистрали. Текущий АР-7 завершит линию на верхнем посту. Дождись импульса и сохрани питание реактора 1,2 секунды подряд. Это последняя смена внутри буфера.",
+      "hint": "Эхо 1: три вправо. Эхо 2: три вправо, три вверх. Эхо 3: три вправо, три вверх, три вправо. Затем поднимись по левой стойке магистрали на верхнюю галерею и иди к выходу. Не двигайся, пока реактор заряжается.",
+      "lesson": {
+        "title": "Последний импульс",
+        "text": "Финальный источник горит 2,4 секунды из четырёх. Реактору нужно 1,2 секунды непрерывной связи. После фиксации память уже не потеряет этот сигнал."
+      },
+      "parEchoes": 3,
+      "rows": [
+        "#################",
+        "#...............#",
+        "#...............#",
+        "#..#...#........#",
+        "#..#...#........#",
+        "#...............#",
+        "#......#......#.#",
+        "#......#......#.#",
+        "#......#......#.#",
+        "#...............#",
+        "#################"
+      ],
+      "start": {
+        "x": 2,
+        "y": 8
+      },
+      "exit": {
+        "x": 11,
+        "y": 2
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Пробуждение",
+      "code": "01",
+      "intro": "03:17. Ремонтный робот АР-7 приходит в себя на дежурном посту. Станция пуста, но диспетчер всё ещё ждёт окончания смены. Через двенадцать секунд аварийный буфер снова возвращает робота к исходной точке.",
+      "outro": "Первый шлюз открылся. У буфера нашлась полезная сторона: прошлый ты умеет держать пост."
+    },
+    {
+      "id": 2,
+      "title": "Синхронизация",
+      "code": "02",
+      "intro": "Смотритель ведёт АР-7 в распределительные отсеки. Здесь команды всегда работали парами. Теперь пары придётся записать самому — и научить их встречаться в нужный момент.",
+      "outro": "Смотритель признался: люди давно покинули станцию. Он остался, потому что не получил команду завершить вахту."
+    },
+    {
+      "id": 3,
+      "title": "Перегрузка",
+      "code": "03",
+      "intro": "Аварийное питание работает рывками. Спешка только обрывает заряд. В старых реле сохранилась память: они могут удержать маленький успех даже тогда, когда двенадцать секунд начнутся заново.",
+      "outro": "В двух линиях появилось устойчивое питание. Сохранить результат оказалось важнее, чем бесконечно повторять работу."
+    },
+    {
+      "id": 4,
+      "title": "Цепная реакция",
+      "code": "04",
+      "intro": "До реактора остались сервисные галереи. Синяя изоляция разрывает цепи, стены перекрывают прямой путь. Трёх записей хватит — если оставить для себя правильную роль.",
+      "outro": "На внешней антенне пробился живой сигнал. За пределами буфера время всё ещё идёт."
+    },
+    {
+      "id": 5,
+      "title": "Последний цикл",
+      "code": "05",
+      "intro": "В центре станции все магистрали сходятся в один контур. АР-7 не должен запереть здесь новую копию навсегда. Нужно передать реактору достаточно энергии — и позволить следующей секунде наступить.",
+      "outro": "03:18. Смена завершена. Первое решение, которое не придётся повторять."
+    }
+  ],
+  "story": {
+    "title": "Эхо смены: Нулевая вахта",
+    "subtitle": "Пять отсеков. Три записи. Двенадцать секунд.",
+    "prologue": [
+      {
+        "speaker": "АР-7",
+        "text": "Журнал отмечает начало смены. Часы снова показывают 03:17. Почему в коридоре слышны мои шаги?"
+      },
+      {
+        "speaker": "Смотритель",
+        "text": "Это твоя предыдущая попытка. Аварийный буфер хранит двенадцать секунд. Я могу удержать ещё три записи."
+      },
+      {
+        "speaker": "Смотритель",
+        "text": "Пройди пять отсеков и восстанови контур реактора. Пусть прошлые смены помогут закончить нынешнюю."
+      }
+    ],
+    "ending": [
+      {
+        "speaker": "Система",
+        "text": "03:18. Реактор в рабочем режиме. Аварийное повторение отключено."
+      },
+      {
+        "speaker": "АР-7",
+        "text": "В коридоре снова тихо. На этот раз шаги только одни."
+      },
+      {
+        "speaker": "Смотритель",
+        "text": "Принял. Смена завершена. До завтра, АР-7."
+      }
+    ]
+  }
+};
+});
+
+</script>
+<script>
+/* «Эхо смены: Нулевая вахта». Interface, local progress and procedural art. */
+(function () {
+  'use strict';
+  const E = window.EchoShiftEngine;
+  const data = window.EchoShiftLevels;
+  if (!E || !data || !Array.isArray(data.levels)) {
+    document.body.innerHTML = '<main style="padding:40px;color:white;font:18px Arial"><h1>Не удалось загрузить игру</h1><p>Откройте готовый автономный index.html из корня комплекта. В нём уже собраны все части игры.</p></main>';
+    return;
+  }
+  const levels = data.levels;
+  const $ = id => document.getElementById(id);
+  const esc = text => String(text == null ? '' : text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const STORE_KEY = 'echo-shift.zero-watch.v1';
+  const echoColors = ['#70e1cc', '#e7ce75', '#b7b9ef'];
+  const defaults = () => ({version:1,current:0,completed:[],logs:[],seenChapters:[],sound:false,trails:true});
+  const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let storageAvailable = true;
+  function readProgress() {
+    let serialized;
+    try { serialized = localStorage.getItem(STORE_KEY); }
+    catch (error) { storageAvailable = false; return defaults(); }
+    try {
+      const saved = JSON.parse(serialized || 'null');
+      if (!saved || saved.version !== 1) return defaults();
+      const p = defaults();
+      p.current = Number.isInteger(saved.current) ? Math.min(levels.length - 1, Math.max(0, saved.current)) : 0;
+      p.completed = Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(id => levels.some(l => l.id === id)))] : [];
+      p.logs = Array.isArray(saved.logs) ? [...new Set(saved.logs.filter(id => typeof id === 'string'))] : [];
+      p.seenChapters = Array.isArray(saved.seenChapters) ? saved.seenChapters.filter(n => Number.isInteger(n) && n > 0 && n <= 5) : [];
+      p.sound = saved.sound === true;
+      p.trails = saved.trails !== false;
+      if (typeof saved.reducedMotion === 'boolean') p.reducedMotion = saved.reducedMotion;
+      return p;
+    } catch (error) { return defaults(); }
+  }
+  let progress = readProgress();
+  function reduceMotion() {
+    return progress.reducedMotion ?? systemMotion.matches;
+  }
+  function syncPauseMotion() {
+    const control = $('pauseMotion');
+    if (!control) return;
+    const enabled = reduceMotion();
+    control.setAttribute('aria-checked', String(enabled));
+    $('pauseMotionState').textContent = enabled ? 'Включено' : 'Выключено';
+  }
+  let mode = 'menu', state = null, levelIndex = progress.current;
+  let modalKind = '', modalCloseCallback = null, previousFocus = null;
+  let keys = [], touchDir = null, pendingDir = null, clockAccumulator = 0, lastRAF = 0;
+  let frameRequest;
+  let previousPositions = null, lastStepAt = 0, toastUntil = 0, hintVisible = false;
+  let lastTapeSignature = '', lastLogSignature = '', wonShown = false, saveNoticeShown = false;
+  let audioContext = null, audioMaster = null, musicDue = 0, musicStep = 0;
+  const canvas = $('board'), ctx = canvas.getContext('2d');
+  const heroCanvas = $('heroCanvas'), heroCtx = heroCanvas.getContext('2d');
+  const directionCodes = {ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+
+  function saveProgress() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }
+    catch (error) {
+      storageAvailable = false;
+      if (!saveNoticeShown) { toast('Хранилище недоступно. Прогресс останется в этой вкладке.'); saveNoticeShown = true; }
+    }
+  }
+  function clearInput() { keys = []; touchDir = null; pendingDir = null; clockAccumulator = 0; }
+  function toast(message, duration = 3600) {
+    $('toast').textContent = message; $('toast').hidden = false;
+    toastUntil = performance.now() + duration;
+  }
+  function ensureAudio() {
+    if (!progress.sound) return;
+    try {
+      if (!audioContext) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('Audio unavailable');
+        audioContext = new AC(); audioMaster = audioContext.createGain();
+        audioMaster.gain.value = 0.13; audioMaster.connect(audioContext.destination);
+      }
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    } catch (error) { progress.sound = false; updateSound(); toast('Звук недоступен в этом браузере. Игра продолжится без него.'); }
+  }
+  function note(frequency, duration = 0.15, volume = 0.22, delay = 0, type = 'sine') {
+    if (!progress.sound || !audioContext || audioContext.state !== 'running') return;
+    const time = audioContext.currentTime + delay;
+    const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+    osc.type = type; osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, time); gain.gain.exponentialRampToValueAtTime(volume, time + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    osc.connect(gain); gain.connect(audioMaster); osc.start(time); osc.stop(time + duration + 0.02);
+    osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+  }
+  function chime(kind) {
+    if (kind === 'win') [261.63,329.63,392,523.25].forEach((f,i) => note(f,.8,.24,i*.13));
+    else if (kind === 'echo') { note(330,.22,.2); note(495,.36,.15,.13); }
+    else if (kind === 'log') { note(660,.18,.12); note(880,.3,.1,.1); }
+    else note(150,.14,.12);
+  }
+  function updateSound() {
+    $('soundButton').setAttribute('aria-pressed', String(progress.sound));
+    $('soundButton').querySelector('span').textContent = progress.sound ? 'Вкл.' : 'Выкл.';
+    $('soundButton').title = progress.sound ? 'Выключить звуковое сопровождение' : 'Включить звуковое сопровождение';
+    if (audioMaster && audioContext) audioMaster.gain.setTargetAtTime(progress.sound ? .13 : 0, audioContext.currentTime, .06);
+  }
+
+  function openModal(title, html, actions = [], options = {}) {
+    if ($('overlay').hidden) previousFocus = document.activeElement;
+    modalKind = options.kind || 'info'; modalCloseCallback = options.onClose || null;
+    $('modalTitle').textContent = title; $('modalBody').innerHTML = html;
+    $('modalTag').textContent = options.tag || 'СЛУЖЕБНЫЙ КАНАЛ';
+    $('modal').classList.toggle('wide', Boolean(options.wide));
+    $('modalActions').innerHTML = '';
+    for (const action of actions) {
+      const button = document.createElement('button');
+      button.className = 'button ' + (action.secondary ? 'secondary' : 'primary');
+      button.textContent = action.text; button.addEventListener('click', action.action);
+      $('modalActions').append(button);
+    }
+    $('overlay').hidden = false; clearInput();
+    const focus = $('modalActions').querySelector('button') || $('modalClose'); focus.focus();
+  }
+  function closeModal(runCallback = true) {
+    const resuming = modalKind === 'pause';
+    const callback = modalCloseCallback; modalCloseCallback = null;
+    $('overlay').hidden = true; modalKind = ''; clearInput();
+    if (runCallback && callback) callback();
+    if (mode === 'play') canvas.focus({preventScroll:true});
+    else if (previousFocus && previousFocus.isConnected) previousFocus.focus({preventScroll:true});
+    if (resuming) {
+      cancelAnimationFrame(frameRequest);
+      lastRAF = performance.now();
+      frameRequest = requestAnimationFrame(frame);
+    }
+  }
+  function showSettings() {
+    openModal('Настройки', `<fieldset class="motion-options">
+      <legend>Меньше движения</legend>
+      <label><input type="radio" name="motion" value="system">Как в системе</label>
+      <label><input type="radio" name="motion" value="on">Включено</label>
+      <label><input type="radio" name="motion" value="off">Выключено</label>
+    </fieldset>`, [{text:'Готово', action:() => closeModal()}], {kind:'settings', tag:'ДОСТУПНОСТЬ'});
+    const options = $('modalBody').querySelector('.motion-options');
+    const value = progress.reducedMotion === undefined ? 'system' : progress.reducedMotion ? 'on' : 'off';
+    const selected = options.querySelector('input[value="'+value+'"]');
+    selected.checked = true;
+    selected.focus();
+    options.addEventListener('change', event => {
+      if (event.target.value === 'system') delete progress.reducedMotion;
+      else progress.reducedMotion = event.target.value === 'on';
+      saveProgress();
+    });
+  }
+  function textParagraphs(value) {
+    if (Array.isArray(value)) return value.map(item => typeof item === 'object' ? '<div class="dialog-speaker">'+esc(item.speaker || 'СМОТРИТЕЛЬ')+'</div><p>'+esc(item.text)+'</p>' : '<p>'+esc(item)+'</p>').join('');
+    return '<p>'+esc(value || '')+'</p>';
+  }
+  function chapterFor(index) { return (data.chapters || []).find(c => Number(c.id) === levels[index].sector) || {title:['Пробуждение','Синхронизация','Перегрузка','Цепная реакция','Последний цикл'][levels[index].sector - 1]}; }
+  function chapterIntro() {
+    const chapter = chapterFor(levelIndex), sector = levels[levelIndex].sector;
+    if (progress.seenChapters.includes(sector)) return;
+    const intro = chapter.intro || [{speaker:'Смотритель',text:levels[levelIndex].brief}];
+    const prologue = sector === 1 && data.story && data.story.prologue ? textParagraphs(data.story.prologue) : '';
+    const begin = () => { progress.seenChapters.push(sector); saveProgress(); closeModal(false); };
+    openModal(chapter.title, '<div class="dialog-number">0'+sector+'</div>'+prologue+textParagraphs(intro), [{text:sector === 1 ? 'Принять вахту →' : 'Открыть отсек →',action:begin}], {kind:'chapter',tag:'ВХОДЯЩАЯ ПЕРЕДАЧА / ОТСЕК 0'+sector,onClose:() => { progress.seenChapters.push(sector); saveProgress(); }});
+  }
+  function updateMenu() {
+    const hasProgress = progress.completed.length > 0 || state !== null;
+    $('continueButton').innerHTML = (hasProgress ? 'Продолжить вахту' : 'Начать вахту')+' <span aria-hidden="true">↗</span>';
+    $('savedNote').textContent = hasProgress ? 'Восстановлено задач: '+progress.completed.length+' из '+levels.length+'. Прогресс сохраняется между задачами.' : 'Короткое обучение — прямо в первом отсеке.';
+    if (!storageAvailable) $('savedNote').textContent = 'Хранилище браузера недоступно. Прогресс сохранится только в этой вкладке.';
+    $('logCount').textContent = pad(progress.logs.length);
+  }
+  function showMenu() {
+    closeModal(false); mode = 'menu'; clearInput();
+    $('menuScreen').hidden = false; $('gameScreen').hidden = true;
+    $('footerMessage').textContent = 'АРХИВ ВАХТЫ / НИ ОДИН МАРШРУТ НЕ ПРОПАДАЕТ ЗРЯ';
+    updateMenu(); window.scrollTo(0,0);
+  }
+  function startLevel(index, keepState = false) {
+    index = Math.max(0, Math.min(levels.length - 1, index));
+    closeModal(false);
+    if (!keepState || !state || index !== levelIndex || state.status === 'won') state = E.createState(levels[index]);
+    levelIndex = index; progress.current = index; mode = 'play'; wonShown = false;
+    clearInput(); hintVisible = false; $('hintBox').hidden = true; $('hintButton').innerHTML = 'Показать подсказку <span>?</span>';
+    lastTapeSignature = ''; previousPositions = null; lastStepAt = performance.now();
+    const level = levels[index], chapter = chapterFor(index);
+    $('sectorLabel').textContent = 'ОТСЕК '+pad(level.sector)+' / '+chapter.title.toUpperCase();
+    $('levelTitle').textContent = level.title;
+    $('levelSubtitle').textContent = level.subtitle || (level.lesson && level.lesson.title) || '';
+    $('missionBrief').textContent = level.brief;
+    $('roomCounter').textContent = 'ЗАДАЧА '+pad(index+1)+' / '+pad(levels.length);
+    $('boardTip').textContent = index === 0 ? 'Плита → Space → новый маршрут к двери' : (level.lesson && level.lesson.text) || 'Space — оставить копию. Z — повторить текущую смену.';
+    $('footerMessage').textContent = 'АВТОСОХРАНЕНИЕ МЕЖДУ ЗАДАЧАМИ / ПЕРЕЗАГРУЗКА НАЧИНАЕТ ТЕКУЩУЮ ЗАДАЧУ ЗАНОВО';
+    $('menuScreen').hidden = true; $('gameScreen').hidden = false;
+    saveProgress(); updateHUD(); updateMenu(); canvas.focus({preventScroll:true});
+    ensureAudio(); chapterIntro(); window.scrollTo(0,0);
+  }
+  function selectable(index) { return index === 0 || progress.completed.includes(levels[index].id) || progress.completed.includes(levels[index-1].id) || index === progress.current; }
+  function showMap() {
+    let html = '<p>Каждый отсек содержит две отдельные задачи. Пройденные задачи можно повторить.</p><div class="level-grid">';
+    for (let sector=1;sector<=5;sector++) {
+      const entries = levels.map((level,index) => ({level,index})).filter(x => x.level.sector === sector);
+      const chapter = entries.length ? chapterFor(entries[0].index) : {title:''};
+      html += '<section class="chapter-card"><h3><span>'+pad(sector)+'</span>'+esc(chapter.title)+'</h3>';
+      entries.forEach(({level,index}) => { html += '<button class="room-choice" data-level="'+index+'" '+(selectable(index) ? '' : 'disabled')+'><span>'+pad(index+1)+' · '+esc(level.title)+'</span><span class="room-badge">'+(progress.completed.includes(level.id)?'✓':selectable(index)?'→':'ЗАКРЫТО')+'</span></button>'; });
+      html += '</section>';
+    }
+    html += '</div>';
+    openModal('Карта станции',html,[{text:'Вернуться',secondary:true,action:() => closeModal()}],{kind:'map',wide:true,tag:'КОНТУРЫ / '+progress.completed.length+' ИЗ '+levels.length+' ВОССТАНОВЛЕНО'});
+    $('modalBody').querySelectorAll('[data-level]').forEach(button => button.addEventListener('click',() => startLevel(Number(button.dataset.level))));
+  }
+  function showHelp() {
+    openModal('Как работает эхо', '<p>У тебя есть двенадцать секунд на маршрут. Затем робот возвращается на старт, а прошлая смена становится временной копией.</p><div class="help-callout">Нажми <b>Space</b> раньше, чтобы закончить запись. Эхо повторит путь и останется в последней точке до конца цикла.</div><div class="key-grid"><kbd>W A S D / ↑ ← ↓ →</kbd><span>Движение по клеткам</span><kbd>Space</kbd><span>Закрепить маршрут как новое эхо</span><kbd>Z</kbd><span>Начать текущий цикл заново, без записи</span><kbd>X</kbd><span>Удалить последнее эхо и начать цикл заново</span><kbd>R</kbd><span>Сбросить текущую задачу</span><kbd>Esc</kbd><span>Пауза</span></div><p><b>Электричество:</b> робот и эха проводят ток. Связь появляется по прямой горизонтали или вертикали, на расстоянии до трёх клеток. Стены перекрывают связь. Копии могут стоять на плитах и открывать двери.</p><p><b>Накопители</b> удерживают заряд после включения. <b>Изолирующий пол</b> позволяет ходить, но стоящий на нём робот не проводит ток. Источники с пунктирным кольцом включаются импульсами.</p><p>Одновременно можно сохранить три эха. После этого таймер только повторяет цикл. Чтобы записать другой маршрут, удали последнее эхо кнопкой X. Эхо воспроизводит запись даже при повторном закрытии двери.</p><p class="credits">Открытые задачи и записи журнала сохраняются между запусками. Незаконченная задача после перезагрузки начинается заново.</p>',[{text:'Понятно →',action:() => closeModal()}],{kind:'help',tag:'ПАМЯТКА ОПЕРАТОРА'});
+  }
+  function showJournal() {
+    const entries = levels.flatMap(level => (level.logs||[]).map(log => ({...log,room:level.title})));
+    const found = entries.filter(log => progress.logs.includes(log.id));
+    const html = '<p>Записки появляются в журнале, когда АР-7 проходит по значку документа на карте.</p>'+(found.length ? found.map(log => '<article class="journal-entry"><h3>'+esc(log.title || log.room)+'</h3><p>'+esc(log.text)+'</p></article>').join('') : '<div class="help-callout">Журнал пока пуст. Первый фрагмент памяти ждёт в отсеке «Пробуждение».</div>');
+    openModal('Журнал станции',html,[{text:'Закрыть журнал',secondary:true,action:() => closeModal()}],{kind:'journal',tag:'ВОССТАНОВЛЕНО ЗАПИСЕЙ / '+pad(found.length)});
+  }
+  function showPause() {
+    if (mode !== 'play' || !state || state.status !== 'playing') return;
+    openModal('Вахта подождёт.', '<p>'+esc(levels[levelIndex].title)+'. Время остановлено; текущие эха и заряд сохранены в этой вкладке.</p><p>Вернись к задаче или выбери другой отсек. Перезагрузка страницы начнёт текущую задачу заново.</p>' +
+      '<button type="button" class="pause-motion" id="pauseMotion" role="switch" aria-labelledby="pauseMotionLabel"><span id="pauseMotionLabel">Меньше движения</span><span id="pauseMotionState" aria-hidden="true"></span></button>',[
+      {text:'Продолжить →',action:() => closeModal()},
+      {text:'Карта станции',secondary:true,action:showMap},
+      {text:'Главное меню',secondary:true,action:showMenu}
+    ],{kind:'pause',tag:'ПАУЗА / ЦИКЛ '+pad(state.cycles)});
+    syncPauseMotion();
+    $('pauseMotion').addEventListener('click', () => {
+      progress.reducedMotion = !reduceMotion();
+      syncPauseMotion();
+      saveProgress();
+    });
+  }
+  function confirmReset() {
+    if (!state || mode !== 'play') return;
+    openModal('Начать эту задачу заново?', '<p>Эха и заряд накопителей в этой задаче будут очищены. Пройденные задачи и найденные записи останутся.</p>',[
+      {text:'Начать заново',action:() => { state = E.resetState(levels[levelIndex]); previousPositions = null; lastTapeSignature = ''; wonShown = false; closeModal(false); updateHUD(); toast('Задача начата заново.'); }},
+      {text:'Оставить как есть',secondary:true,action:() => closeModal()}
+    ],{kind:'reset',tag:'ПЕРЕЗАПУСК ЗАДАЧИ'});
+  }
+  function showWin() {
+    if (wonShown) return; wonShown = true; clearInput(); chime('win');
+    if (!progress.completed.includes(state.level.id)) progress.completed.push(state.level.id);
+    progress.current = Math.min(levels.length-1, levelIndex+1); saveProgress(); updateHUD();
+    const final = levelIndex === levels.length-1;
+    const stats = '<div class="win-stats"><div><strong>'+state.echoes.length+'</strong><small>ЭХА В КОНТУРЕ</small></div><div><strong>'+state.cycles+'</strong><small>ЦИКЛОВ</small></div><div><strong>'+progress.completed.length+'/'+levels.length+'</strong><small>ЗАДАЧ ГОТОВО</small></div></div>';
+    const body = final ? textParagraphs(data.story && data.story.ending || 'Контур восстановлен. Впервые за долгое время часы станции показывают тринадцатую секунду. Вахта окончена.') : '<p>'+esc(levels[levelIndex].completeText || 'Контур отвечает. Твоя запись осталась в памяти станции — теперь можно идти дальше.')+'</p>';
+    const outro = !final && levelIndex % 2 === 1 && chapterFor(levelIndex).outro ? textParagraphs(chapterFor(levelIndex).outro) : '';
+    const actions = final ? [{text:'Карта станции',action:showMap},{text:'Главное меню',secondary:true,action:showMenu}] : [{text:'Следующая задача →',action:() => startLevel(levelIndex+1)},{text:'Повторить',secondary:true,action:() => startLevel(levelIndex)}];
+    openModal(final ? 'Наступила тринадцатая секунда.' : 'Контур восстановлен.',body+outro+stats,actions,{kind:'win',tag:final?'СМЕНА ЗАВЕРШЕНА':'ЗАДАЧА '+pad(levelIndex+1)+' / ГОТОВО'});
+  }
+  function processEvents() {
+    for (const event of state.events || []) {
+      if (event.type === 'echo-created') { toast('Эхо '+pad(state.echoes.length)+' закреплено. Теперь запиши следующий маршрут.',2600); chime('echo'); }
+      else if (event.type === 'echo-limit') toast('В памяти три эха. Нажми X, чтобы убрать последнее.');
+      else if (event.type === 'echo-removed') toast('Последнее эхо удалено. Цикл начат заново.',2400);
+      else if (event.type === 'echo-empty') toast('Пока нет сохранённых эхо.');
+      else if (event.type === 'receiver-latched') { const receiver=state.level.receivers.find(r=>r.id===event.id); toast('Накопитель «'+(receiver && receiver.label || 'реле')+'» заряжен. Он останется включённым.',2600); chime('log'); }
+      else if (event.type === 'log-found' && !progress.logs.includes(event.id)) { progress.logs.push(event.id); saveProgress(); $('logCount').textContent=pad(progress.logs.length); toast('Найдена запись: '+(event.title || 'журнал станции')+'. Открой «Журнал».',3500); chime('log'); }
+      else if (event.type === 'cycle-restarted') { previousPositions = null; if (event.reason === 'auto-limit') toast('Цикл повторяется. Три эха остаются в памяти.',2000); }
+    }
+    if (state.status === 'won') showWin();
+  }
+  function command(name) {
+    if (mode !== 'play' || !state || state.status !== 'playing' || !$('overlay').hidden) return;
+    clearInput(); E[name](state); previousPositions=null; lastStepAt=performance.now();
+    processEvents(); updateHUD(); canvas.focus({preventScroll:true});
+  }
+  function updateHUD() {
+    if (!state) return;
+    const level = state.level, ratio = Math.min(1,state.tick/60);
+    $('clock').innerHTML = Math.max(0,12-state.tick*.2).toFixed(1)+'<span>с</span>';
+    $('recordFill').style.width=(ratio*100)+'%'; $('echoTracks').style.setProperty('--tick',(ratio*100)+'%');
+    $('cycleNumber').textContent='ЦИКЛ '+pad(state.cycles);
+    $('playStatus').textContent=state.status==='won'?'КОНТУР ВОССТАНОВЛЕН':'ЛИНИЯ АКТИВНА';
+    $('commitButton').disabled=state.echoes.length>=3 || state.status!=='playing';
+    $('undoButton').disabled=!state.echoes.length || state.status!=='playing';
+    $('restartButton').disabled=state.status!=='playing';
+    $('trailsButton').textContent='Маршруты: '+(progress.trails?'вкл.':'выкл.'); $('trailsButton').setAttribute('aria-pressed',String(progress.trails));
+    const plates = level.plates.map(p => ({label:'Плита '+(p.label||p.id),active:state.plates[p.id]}));
+    const receivers = level.receivers.map(r => ({label:(r.latch?'Накопитель ':'Приёмник ')+(r.label||r.id),active:state.receiverPowered[r.id],extra:r.latch&&!state.latched[r.id]?Math.round(100*(state.charge[r.id]||0)/r.chargeTicks)+'%':''}));
+    $('objectiveList').innerHTML=plates.concat(receivers).map(o=>'<div class="objective '+(o.active?'active':'')+'"><span class="condition-icon">'+(o.active?'✓':'')+'</span><span>'+esc(o.label)+'</span><small>'+esc(o.extra||'')+'</small></div>').join('');
+    if (!plates.length&&!receivers.length) $('objectiveList').innerHTML='<div class="objective"><span class="condition-icon">→</span>Достигни выхода</div>';
+    $('completedCounter').textContent=progress.completed.length+' ВОССТАНОВЛЕНО';
+    $('progressDots').innerHTML=levels.map((l,i)=>'<i class="'+(progress.completed.includes(l.id)?'done ':'')+(i===levelIndex?'current':'')+'"></i>').join('');
+    const tapeSignature=state.echoes.map(e=>e.id+':'+e.frames.map(p=>p.x+','+p.y).join(';')).join('|');
+    if (tapeSignature!==lastTapeSignature || !$('echoTracks').children.length) {
+      lastTapeSignature=tapeSignature;
+      $('echoTracks').innerHTML=[0,1,2].map(i=>{
+        const e=state.echoes[i]; let bars=''; let movement=0;
+        for(let t=1;t<=60;t++){const moving=e&&e.frames[t]&&(e.frames[t].x!==e.frames[t-1].x||e.frames[t].y!==e.frames[t-1].y);if(moving)movement++;bars+='<i class="'+(moving?'moving':'')+'"></i>';}
+        return '<div class="echo-slot '+(e?'filled':'')+'" style="--echo-color:'+echoColors[i]+'"><div class="echo-caption"><span>ЭХО '+pad(i+1)+'</span><span>'+(e?movement+' ШАГОВ':'ПУСТО')+'</span></div><div class="tape">'+bars+(e?'<span class="playhead"></span>':'')+'</div></div>';
+      }).join('');
+    }
+  }
+
+  function roundRect(c,x,y,w,h,r,fill,stroke,line=1) {
+    r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+    if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.lineWidth=line;c.strokeStyle=stroke;c.stroke();}
+  }
+  function line(c,x1,y1,x2,y2,color,width=1) {c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
+  function circle(c,x,y,r,fill,stroke,width=1) {c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
+  function sizeCanvas(element,context) {
+    const rect=element.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height),dpr=Math.min(window.devicePixelRatio||1,2);
+    const bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+    if(element.width!==bw||element.height!==bh){element.width=bw;element.height=bh;}
+    context.setTransform(dpr,0,0,dpr,0,0);context.clearRect(0,0,w,h);return{w,h};
+  }
+  function drawRobot(c,x,y,size,color,ghost=false,label='7') {
+    c.save();c.translate(x,y);const s=size;
+    c.fillStyle='#00000039';c.beginPath();c.ellipse(0,s*.23,s*.32,s*.11,0,0,Math.PI*2);c.fill();
+    line(c,-s*.16,s*.12,-s*.18,s*.32,ghost?color:'#7a8fa2',s*.1);line(c,s*.16,s*.12,s*.18,s*.32,ghost?color:'#7a8fa2',s*.1);
+    roundRect(c,-s*.34,-s*.24,s*.12,s*.34,s*.04,ghost?color+'44':'#7e94a5',ghost?color:null,s*.025);
+    roundRect(c,s*.22,-s*.24,s*.12,s*.34,s*.04,ghost?color+'44':'#7e94a5',ghost?color:null,s*.025);
+    roundRect(c,-s*.26,-s*.39,s*.52,s*.63,s*.1,ghost?'#163139':'#eaf0ef',color,s*.035);
+    roundRect(c,-s*.21,-s*.29,s*.42,s*.2,s*.045,'#132431',ghost?color:null,s*.015);
+    line(c,-s*.11,-s*.19,s*.1,-s*.19,ghost?color:'#ff875d',s*.038);
+    roundRect(c,-s*.2,s*.08,s*.4,s*.07,s*.018,ghost?color:'#ff875d');
+    c.fillStyle=ghost?color:'#304758';c.textAlign='center';c.textBaseline='middle';c.font='bold '+Math.max(7,s*.17)+'px Arial';c.fillText(label,0,s*.005);
+    if(ghost){c.globalAlpha=.7;circle(c,0,0,s*.45,null,color+'77',s*.02);}
+    c.restore();
+  }
+  function drawBoard(now) {
+    if (!state || mode!=='play' || !ctx) return;
+    const {w,h}=sizeCanvas(canvas,ctx),level=state.level;
+    const rows=level.rows.length,cols=level.rows[0].length;
+    const cell=Math.min((w-26)/cols,(h-36)/rows), ox=(w-cols*cell)/2, oy=(h-rows*cell)/2-5;
+    if (cell <= 5) return;
+    ctx.save();ctx.translate(ox,oy);
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const px=x*cell,py=y*cell;
+      if(level.rows[y][x]==='#'){
+        roundRect(ctx,px+1,py+4,cell-2,cell-2,cell*.07,'#07111d');
+        roundRect(ctx,px+1,py+1,cell-2,cell-5,cell*.06,'#263b4d','#3c5264',.6);
+        line(ctx,px+cell*.17,py+cell*.23,px+cell*.8,py+cell*.23,'#587084',.6);
+      }else{
+        roundRect(ctx,px+1,py+1,cell-2,cell-2,cell*.035,(x+y)%2?'#172839':'#182b3c');
+        ctx.fillStyle='#345065';ctx.fillRect(px+cell*.5-1,py+cell*.5-1,1.3,1.3);
+      }
+    }
+    for(const ins of level.insulators){
+      const x=ins.x*cell,y=ins.y*cell;ctx.save();ctx.beginPath();ctx.rect(x+2,y+2,cell-4,cell-4);ctx.clip();ctx.fillStyle='#46383c';ctx.fillRect(x,y,cell,cell);
+      for(let d=-cell;d<cell*2;d+=cell*.22)line(ctx,x+d,y,x+d+cell,y+cell,'#90654d',cell*.035);ctx.restore();
+    }
+    if(progress.trails && !reduceMotion()){
+      for(let i=0;i<state.echoes.length;i++){
+        const e=state.echoes[i];ctx.save();ctx.globalAlpha=.24;ctx.strokeStyle=echoColors[i%3];ctx.lineWidth=cell*.07;ctx.setLineDash([cell*.09,cell*.13]);ctx.beginPath();
+        e.frames.forEach((p,j)=>j?ctx.lineTo((p.x+.5)*cell,(p.y+.5)*cell):ctx.moveTo((p.x+.5)*cell,(p.y+.5)*cell));ctx.stroke();ctx.restore();
+      }
+    }
+    if(progress.trails){
+      for(const relay of level.relays){const x=(relay.x+.5)*cell,y=(relay.y+.5)*cell;ctx.save();ctx.setLineDash([cell*.08,cell*.08]);roundRect(ctx,x-cell*.28,y-cell*.28,cell*.56,cell*.56,cell*.04,null,'#80949b',cell*.025);ctx.restore();}
+    }
+    for(const link of state.links||[]){
+      const a=link.from,b=link.to;ctx.save();
+      if(link.powered){ctx.shadowColor='#70e1cc';ctx.shadowBlur=cell*.18;line(ctx,(a.x+.5)*cell,(a.y+.5)*cell,(b.x+.5)*cell,(b.y+.5)*cell,'#70e1cc',cell*.07);ctx.shadowBlur=0;line(ctx,(a.x+.5)*cell,(a.y+.5)*cell,(b.x+.5)*cell,(b.y+.5)*cell,'#dcfff1',cell*.021);}
+      else if(progress.trails){ctx.setLineDash([cell*.06,cell*.1]);line(ctx,(a.x+.5)*cell,(a.y+.5)*cell,(b.x+.5)*cell,(b.y+.5)*cell,'#607887',cell*.025);}
+      ctx.restore();
+    }
+    const goal=level.goal;
+    const exitReady=goal.receivers.every(id=>state.receiverPowered[id])&&goal.plates.every(id=>state.plates[id]);
+    const ex=(level.exit.x+.5)*cell,ey=(level.exit.y+.5)*cell;
+    roundRect(ctx,ex-cell*.39,ey-cell*.39,cell*.78,cell*.78,cell*.08,exitReady?'#ff875d22':'#293747',exitReady?'#ff875d':'#7591a1',cell*.035);
+    ctx.save();ctx.strokeStyle=exitReady?'#ffba98':'#9ab1bf';ctx.lineWidth=cell*.055;ctx.beginPath();ctx.moveTo(ex-cell*.14,ey-cell*.17);ctx.lineTo(ex+cell*.09,ey);ctx.lineTo(ex-cell*.14,ey+cell*.17);ctx.stroke();ctx.restore();
+    for(const p of level.plates){const x=(p.x+.5)*cell,y=(p.y+.5)*cell,active=state.plates[p.id];roundRect(ctx,x-cell*.32,y-cell*.32,cell*.64,cell*.64,cell*.09,active?'#e7ce75':'#403e2b','#e7ce75',cell*.028);ctx.fillStyle=active?'#22333e':'#f0d98a';ctx.font='bold '+cell*.23+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(p.label||p.id).slice(-2),x,y);}
+    for(const source of level.sources){const x=(source.x+.5)*cell,y=(source.y+.5)*cell;const active=!source.pulse||((state.tick+(source.pulse.offset||0))%source.pulse.period)<source.pulse.on;ctx.save();if(source.pulse)ctx.setLineDash([cell*.08,cell*.07]);circle(ctx,x,y,cell*.36,active?'#ff875d25':'#243443',active?'#ff875d':'#647988',cell*.035);ctx.restore();circle(ctx,x,y,cell*.23,active?'#ff875d':'#596c7a');ctx.beginPath();ctx.moveTo(x+cell*.045,y-cell*.17);ctx.lineTo(x-cell*.1,y+cell*.01);ctx.lineTo(x+cell*.015,y+cell*.01);ctx.lineTo(x-cell*.04,y+cell*.17);ctx.lineTo(x+cell*.12,y-cell*.045);ctx.lineTo(x,y-cell*.045);ctx.fillStyle='#172432';ctx.fill();}
+    for(const r of level.receivers){const x=(r.x+.5)*cell,y=(r.y+.5)*cell,active=state.receiverPowered[r.id];roundRect(ctx,x-cell*.32,y-cell*.32,cell*.64,cell*.64,cell*.05,active?'#70e1cc25':'#18313c',active?'#70e1cc':'#6b9299',cell*.035);circle(ctx,x,y,cell*.14,active?'#70e1cc':null,active?null:'#6b9299',cell*.035);if(r.latch){ctx.save();ctx.strokeStyle='#e7ce75';ctx.lineWidth=cell*.055;ctx.beginPath();ctx.arc(x,y,cell*.39,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,(state.charge[r.id]||0)/r.chargeTicks));ctx.stroke();ctx.restore();}ctx.fillStyle=active?'#ddfff3':'#8ba8ae';ctx.textAlign='center';ctx.font=cell*.17+'px Arial';ctx.fillText(String(r.label||r.id).slice(-3),x,y+cell*.49);}
+    for(const door of level.doors){const x=door.x*cell,y=door.y*cell,open=state.doorOpen[door.id];if(open){line(ctx,x+cell*.07,y+cell*.15,x+cell*.07,y+cell*.85,'#70e1cc',cell*.05);line(ctx,x+cell*.93,y+cell*.15,x+cell*.93,y+cell*.85,'#70e1cc',cell*.05);}else{roundRect(ctx,x+2,y+2,cell-4,cell-4,cell*.035,'#425469','#9bb0bd',cell*.03);for(let n=.22;n<.9;n+=.22)line(ctx,x+cell*.17,y+cell*n,x+cell*.83,y+cell*n,'#142d3c',cell*.06);circle(ctx,x+cell*.5,y+cell*.5,cell*.08,'#ff875d');}}
+    for(const log of level.logs){if(progress.logs.includes(log.id))continue;const x=(log.x+.5)*cell,y=(log.y+.5)*cell;roundRect(ctx,x-cell*.16,y-cell*.22,cell*.32,cell*.42,cell*.03,'#e1e9ed');for(let n=-.1;n<=.1;n+=.1)line(ctx,x-cell*.09,y+cell*n,x+cell*.09,y+cell*n,'#335064',cell*.025);}
+    const mix=Math.min(1,Math.max(0,(now-lastStepAt)/145));
+    function interp(p,old){return old?{x:old.x+(p.x-old.x)*mix,y:old.y+(p.y-old.y)*mix}:p;}
+    state.ghostPositions.forEach((ghost,i)=>{const prev=previousPositions&&previousPositions.ghosts.find(g=>g.id===ghost.id),p=interp(ghost,prev);drawRobot(ctx,(p.x+.5)*cell,(p.y+.5)*cell,cell*.85,echoColors[i%3],true,String(i+1));});
+    const player=interp(state.player,previousPositions&&previousPositions.player);drawRobot(ctx,(player.x+.5)*cell,(player.y+.5)*cell,cell*.9,'#ff875d',false);
+    ctx.restore();
+  }
+  function drawHero(now) {
+    if(mode!=='menu'||!heroCtx)return;
+    const {w,h}=sizeCanvas(heroCanvas,heroCtx),c=heroCtx;
+    const unit=Math.min((w-32)/8,(h-20)/7),ox=(w-unit*8)/2,oy=(h-unit*7)/2;
+    if (unit <= 4) return;
+    c.save();c.translate(ox,oy);
+    for(let y=0;y<6;y++)for(let x=0;x<8;x++){const wall=(y===0||y===5)&&(x<3||x>5)||((x===0||x===7)&&y>1&&y<4);roundRect(c,x*unit+2,y*unit+2,unit-4,unit-4,4,wall?'#2a4457':'#162b3b',wall?'#4e687a':'#294354',.6);if(!wall){circle(c,(x+.5)*unit,(y+.5)*unit,1,'#47677a');}}
+    const points=[{x:1.5,y:2.5},{x:3.5,y:2.5},{x:5.5,y:2.5},{x:5.5,y:4.5}];
+    c.save();c.strokeStyle='#70e1cc';c.lineWidth=3;c.shadowBlur=13;c.shadowColor='#70e1cc';c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x*unit,p.y*unit):c.moveTo(p.x*unit,p.y*unit));c.stroke();c.restore();
+    if (!reduceMotion()) {
+      for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],t=(now/2200+i*.2)%1;circle(c,(a.x+(b.x-a.x)*t)*unit,(a.y+(b.y-a.y)*t)*unit,3,'#e6fff6');}
+    }
+    circle(c,points[0].x*unit,points[0].y*unit,unit*.26,'#ff875d');c.fillStyle='#182a36';c.font='bold '+unit*.28+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('+',points[0].x*unit,points[0].y*unit);
+    drawRobot(c,3.5*unit,2.5*unit,unit*.9,'#70e1cc',true,'1');drawRobot(c,5.5*unit,2.5*unit,unit*.9,'#e7ce75',true,'2');drawRobot(c,5.5*unit,4.5*unit,unit*1.05,'#ff875d');
+    c.fillStyle='#8cabbc';c.font=unit*.16+'px Consolas, monospace';c.textAlign='left';c.fillText('ПАМЯТЬ / 12 СЕКУНД',unit*.4,unit*6.4);c.textAlign='right';c.fillStyle='#ffab88';c.fillText('АР-7 →',unit*7.5,unit*6.4);c.restore();
+  }
+  function tickGame(now) {
+    const beforeCycles=state.cycles;
+    previousPositions={player:{...state.player},ghosts:state.ghostPositions.map(g=>({...g}))};
+    const dir=touchDir||keys[keys.length-1]||pendingDir||null;pendingDir=null;
+    E.tick(state,dir);lastStepAt=now;
+    if(state.cycles!==beforeCycles)previousPositions=null;
+    processEvents();updateHUD();
+  }
+  function frame(now) {
+    const elapsed=lastRAF?Math.min(now-lastRAF,250):0;lastRAF=now;
+    if(mode==='play'&&state&&state.status==='playing'&&$('overlay').hidden&&!document.hidden){clockAccumulator+=elapsed;while(clockAccumulator>=200&&$('overlay').hidden&&state.status==='playing'){clockAccumulator-=200;tickGame(now);}}
+    else clockAccumulator=0;
+    if(now>toastUntil)$('toast').hidden=true;
+    if(progress.sound&&audioContext&&mode==='play'&&$('overlay').hidden&&now>musicDue){const notes=[130.81,164.81,196,146.83];note(notes[musicStep%4],3.7,.045);note(notes[musicStep%4]*2,2.9,.018,.5);musicStep++;musicDue=now+4000;}
+    drawBoard(now);drawHero(now);frameRequest=requestAnimationFrame(frame);
+  }
+
+  $('continueButton').addEventListener('click',()=>startLevel(state&&state.status==='playing'?levelIndex:progress.current,Boolean(state&&state.status==='playing')));
+  $('brandHome').addEventListener('click',()=>mode==='play'?showPause():showMenu());
+  $('levelSelectButton').addEventListener('click',showMap);$('mapButton').addEventListener('click',showMap);
+  $('helpButton').addEventListener('click',showHelp);$('journalButton').addEventListener('click',showJournal);
+  $('settingsButton').addEventListener('click',showSettings);
+  systemMotion.addEventListener('change', syncPauseMotion);
+  $('pauseButton').addEventListener('click',showPause);$('modalClose').addEventListener('click',()=>closeModal());
+  $('soundButton').addEventListener('click',()=>{progress.sound=!progress.sound;updateSound();ensureAudio();saveProgress();if(progress.sound)note(392,.25,.15);});
+  $('commitButton').addEventListener('click',()=>command('commitEcho'));
+  $('restartButton').addEventListener('click',()=>command('restartCycle'));
+  $('undoButton').addEventListener('click',()=>command('undoEcho'));
+  $('resetButton').addEventListener('click',confirmReset);
+  $('trailsButton').addEventListener('click',()=>{progress.trails=!progress.trails;saveProgress();updateHUD();});
+  $('hintButton').addEventListener('click',()=>{hintVisible=!hintVisible;$('hintBox').hidden=!hintVisible;$('hintBox').textContent=levels[levelIndex].hint;$('hintButton').innerHTML=(hintVisible?'Скрыть подсказку':'Показать подсказку')+' <span>?</span>';});
+  $('creditsButton').addEventListener('click',()=>openModal('Эхо смены', '<p>Нулевая вахта — история ремонтного робота АР-7, который учится доверять своим прошлым попыткам.</p><div class="credit-rule"></div><p><b>Кряжев Артем Денисович</b><br>Группа Б25-517<br>Национальный исследовательский ядерный университет «МИФИ»</p><p class="credits">Учебный проект по генеративному искусственному интеллекту. Программный прототип и документация подготовлены с помощью ChatGPT. Графика и звук создаются программно, внешние ресурсы не загружаются. Версия 1.0.0.</p>',[{text:'Вернуться',secondary:true,action:()=>closeModal()}],{kind:'credits',tag:'О ПРОЕКТЕ / 2026'}));
+  document.querySelectorAll('[data-dir]').forEach(button=>{
+    button.addEventListener('pointerdown',event=>{event.preventDefault();touchDir=button.dataset.dir;pendingDir=touchDir;if(button.setPointerCapture)button.setPointerCapture(event.pointerId);});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(name=>button.addEventListener(name,()=>{touchDir=null;}));
+  });
+  window.addEventListener('keydown',event=>{
+    if (event.code === 'Escape' && event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    if(!$('overlay').hidden){
+      if(event.code==='Escape'){event.preventDefault();closeModal();}
+      if(event.code==='Tab'){
+        const all=[...$('modal').querySelectorAll('button:not(:disabled),a[href],input')].filter(el=>!el.hidden);
+        const first=all[0],last=all[all.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+      return;
+    }
+    if(mode!=='play'||!state)return;
+    if(event.code==='Escape'){event.preventDefault();showPause();return;}
+    if(state.status!=='playing')return;
+    const dir=directionCodes[event.code];
+    if(dir){event.preventDefault();if(!keys.includes(dir))keys.push(dir);pendingDir=dir;return;}
+    if(event.repeat)return;
+    if(event.code==='Space'){event.preventDefault();command('commitEcho');}
+    else if(event.code==='KeyZ'){event.preventDefault();command('restartCycle');}
+    else if(event.code==='KeyX'){event.preventDefault();command('undoEcho');}
+    else if(event.code==='KeyR'){event.preventDefault();confirmReset();}
+  });
+  window.addEventListener('keyup',event=>{const dir=directionCodes[event.code];if(dir)keys=keys.filter(d=>d!==dir);});
+  window.addEventListener('blur',()=>{clearInput();if(mode==='play'&&$('overlay').hidden&&state&&state.status==='playing')showPause();});
+  document.addEventListener('visibilitychange',()=>{clearInput();if(document.hidden&&mode==='play'&&$('overlay').hidden)showPause();});
+  updateSound();updateMenu();frameRequest=requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
